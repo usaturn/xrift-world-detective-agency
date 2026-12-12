@@ -19,7 +19,8 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit && tsc --noEmit -p tools/tsconfig.json"
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tools/tsconfig.json",
+    "test": "node --test tools/convert/convert.test.ts"
   },
   "peerDependencies": {
     "@react-three/drei": "^10.7.3",

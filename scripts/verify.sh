@@ -7,6 +7,7 @@ git diff --check "$(git hash-object -t tree /dev/null)" HEAD
 node scripts/template-assets.mjs check
 npm ci --no-audit --no-fund
 npm run typecheck
+npm test
 node --test scripts/check-report.test.mjs
 rm -rf -- dist
 npm run build

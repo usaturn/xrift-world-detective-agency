@@ -1,0 +1,38 @@
+{
+  "variables": {
+    "postPosition": [0, 0, 2]
+  },
+  "prototypes": {
+    "cap": {
+      "slot": {
+        "key": "${key}",
+        "name": "Cap",
+        "position": [1, 0, 0]
+      }
+    },
+    "post": {
+      "slot": {
+        "key": "${key}",
+        "name": "${name}",
+        "position": "${position}",
+        "rotation": "${rotation}"
+      },
+      "children": [
+        {
+          "$prototype": "cap",
+          "$with": {
+            "key": "${key}-cap"
+          }
+        }
+      ]
+    }
+  },
+  "children": [
+    {
+      "slot": {
+        "key": "part-root",
+        "name": "Part Root"
+      }
+    }
+  ]
+}
