@@ -1,0 +1,39 @@
+{
+  "area": "signage",
+  "model": "bar-menu-frame.glb",
+  "source": {
+    "revision": "4d6a09725a5dc8b9abc3c5c7211810b271a1a9d9",
+    "bundle": "bar-menu/frame",
+    "slot": null,
+    "placements": [],
+    "includeMeshes": [],
+    "excludeMeshes": [],
+    "meshes": [
+      "BarMenuFrame"
+    ]
+  },
+  "placements": [
+    {
+      "id": "bar-menu-case",
+      "name": "Menu frame",
+      "position": [
+        24.98,
+        2.66,
+        -4.15
+      ],
+      "rotation": [
+        0,
+        -0.707107,
+        0,
+        0.707107
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [],
+      "seats": []
+    }
+  ]
+}
