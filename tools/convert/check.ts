@@ -37,7 +37,7 @@ export interface CheckOptions {
 }
 
 // 判定の基準（固定値）
-const FACE_RATIO = 0.99 // 面の向きが合う三角形の割合の下限
+const FACE_MARGIN = 0.01 // 面の向きが合う三角形の割合が、移植元の mesh の割合からこれを超えて下がったら不合格
 const DEGENERATE_AREA = 1e-12 // これより小さい面積（m²）の三角形は、面の向きの集計から除く
 const POSITION_TOLERANCE = 0.01 // 頂点の対応の位置の許容差（m）
 const UV_TOLERANCE = 0.002 // 頂点の対応の UV の許容差（各成分）
@@ -357,7 +357,7 @@ function checkFaces(world: World, scene: BundleScene, glb: readonly GlbNode[], l
       }
     }
   }
-  // 参考: 移植元の mesh（Resonite の座標）での同じ量
+  // 比べる相手: 移植元の mesh（Resonite の座標）での同じ量
   let sourceTotal = 0
   let sourcePositive = 0
   for (const node of scene.nodes) {
@@ -377,13 +377,19 @@ function checkFaces(world: World, scene: BundleScene, glb: readonly GlbNode[], l
       }
     }
   }
-  const passed = total > 0 && positive / total >= FACE_RATIO
+  // 移植元の mesh にも、面の向きと法線が合わない三角形がある。変換がそれを増やしていないことを確かめる
+  const passed = total > 0 && sourceTotal > 0 && positive / total >= sourcePositive / sourceTotal - FACE_MARGIN
   lines.push(
     `1. 面の向き（(b − a) × (c − a) と頂点の法線の和の内積が正の三角形の割合）: 変換後 ${percent(positive, total)}` +
-      `（${positive} / ${total}。面積が 1e-12 m² 未満の ${degenerate} 面を除く）、参考: 移植元 ${percent(sourcePositive, sourceTotal)}` +
-      ` → ${passed ? '合格' : '不合格'}（基準: ${FACE_RATIO * 100}% 以上）`,
+      `（${positive} / ${total}。面積が 1e-12 m² 未満の ${degenerate} 面を除く）、移植元 ${percent(sourcePositive, sourceTotal)}` +
+      ` → ${passed ? '合格' : '不合格'}（基準: 移植元の割合 − ${FACE_MARGIN * 100} ポイント以上）`,
   )
-  if (!passed) errors.push(`面の向きが合う三角形の割合が基準（${FACE_RATIO * 100}%）未満です: ${percent(positive, total)}`)
+  if (!passed) {
+    errors.push(
+      `面の向きが合う三角形の割合が、移植元（${percent(sourcePositive, sourceTotal)}）より ${FACE_MARGIN * 100} ポイントを超えて低いです: ` +
+        percent(positive, total),
+    )
+  }
   return passed
 }
 
