@@ -1,0 +1,41 @@
+{
+  "area": "signage",
+  "model": "sign-band.glb",
+  "source": {
+    "revision": "4d6a09725a5dc8b9abc3c5c7211810b271a1a9d9",
+    "bundle": "shell/bundles/office-v1",
+    "slot": null,
+    "placements": [],
+    "includeMeshes": [
+      "SignBand"
+    ],
+    "excludeMeshes": [],
+    "meshes": [
+      "SignBand"
+    ]
+  },
+  "placements": [
+    {
+      "id": "shell-office",
+      "name": "ShellOffice",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [],
+      "seats": []
+    }
+  ]
+}
