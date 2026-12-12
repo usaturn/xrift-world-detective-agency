@@ -4,7 +4,7 @@ import type { SourceQuat } from './frames'
 import { createPartitionSurface } from './partitionSurface'
 import partitionDisplayData from './surfaces/partition-display.json'
 
-const { geometry, placement, relative } = createPartitionSurface(partitionDisplayData)
+const { geometries, placement, relative } = createPartitionSurface(partitionDisplayData)
 
 interface SurfaceProps {
   texture: Texture
@@ -30,9 +30,12 @@ export function PartitionSurface({ texture, tint }: SurfaceProps) {
   return (
     <group position={placement.position} quaternion={placement.rotation} scale={placement.scale}>
       <group position={relative.position} quaternion={relative.rotation} scale={relative.scale}>
-        <mesh geometry={geometry}>
-          <ImageMaterial texture={texture} tint={tint} />
-        </mesh>
+        {/* three.js は透明な mesh を境界球の中心で並べるので、表示面ごとに mesh を分ける。 */}
+        {geometries.map((geometry, index) => (
+          <mesh key={index} geometry={geometry}>
+            <ImageMaterial texture={texture} tint={tint} />
+          </mesh>
+        ))}
       </group>
     </group>
   )

@@ -45,8 +45,60 @@ function readTransform(value: unknown, path: string): Transform {
   }
 }
 
+function createComponentGeometries(positions: number[], uvs: number[], indices: number[]): BufferGeometry[] {
+  const parents = Array.from({ length: positions.length / 3 }, (_, vertex) => vertex)
+  function rootOf(vertex: number): number {
+    while (parents[vertex] !== vertex) {
+      parents[vertex] = parents[parents[vertex]]
+      vertex = parents[vertex]
+    }
+    return vertex
+  }
+
+  for (let i = 0; i < indices.length; i += 3) {
+    const root = rootOf(indices[i])
+    parents[rootOf(indices[i + 1])] = root
+    parents[rootOf(indices[i + 2])] = root
+  }
+
+  const components = new Map<number, number[]>()
+  for (let i = 0; i < indices.length; i += 3) {
+    const root = rootOf(indices[i])
+    let component = components.get(root)
+    if (component === undefined) {
+      component = []
+      components.set(root, component)
+    }
+    component.push(indices[i], indices[i + 1], indices[i + 2])
+  }
+
+  return Array.from(components.values(), (component) => {
+    const vertexMap = new Map<number, number>()
+    const localPositions: number[] = []
+    const localUvs: number[] = []
+    const localIndices = component.map((vertex) => {
+      const existing = vertexMap.get(vertex)
+      if (existing !== undefined) return existing
+      const index = vertexMap.size
+      vertexMap.set(vertex, index)
+      const p = vertex * 3
+      const uv = vertex * 2
+      localPositions.push(positions[p], positions[p + 1], positions[p + 2])
+      localUvs.push(uvs[uv], uvs[uv + 1])
+      return index
+    })
+
+    const geometry = new BufferGeometry()
+    geometry.setAttribute('position', new Float32BufferAttribute(localPositions, 3))
+    geometry.setAttribute('uv', new Float32BufferAttribute(localUvs, 2))
+    geometry.setIndex(localIndices)
+    geometry.computeBoundingSphere()
+    return geometry
+  })
+}
+
 export function createPartitionSurface(data: unknown): {
-  geometry: BufferGeometry
+  geometries: BufferGeometry[]
   placement: Transform
   relative: Transform
 } {
@@ -66,9 +118,5 @@ export function createPartitionSurface(data: unknown): {
     }
   })
 
-  const geometry = new BufferGeometry()
-  geometry.setAttribute('position', new Float32BufferAttribute(positions, 3))
-  geometry.setAttribute('uv', new Float32BufferAttribute(uvs, 2))
-  geometry.setIndex(indices)
-  return { geometry, placement, relative }
+  return { geometries: createComponentGeometries(positions, uvs, indices), placement, relative }
 }
