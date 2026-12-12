@@ -41,6 +41,7 @@ declare global {
       scene: Scene | null
       renderCount: number
       findVisibleVideo: (accept?: (video: HTMLVideoElement) => boolean) => HTMLVideoElement | undefined
+      standbyVisible: () => boolean
     }
   }
 }
@@ -98,6 +99,14 @@ function installPlaybackProbe() {
         if (material.visible && video instanceof HTMLVideoElement && accept(video)) found = video
       })
       return found
+    },
+    standbyVisible() {
+      let object = probe.scene?.getObjectByName('dak-standby') ?? null
+      if (!object) return false
+      for (; object; object = object.parent) {
+        if (!object.visible) return false
+      }
+      return true
     },
   }
   window.dakPlayback = probe
@@ -184,17 +193,17 @@ async function click(page: Page, point: Vec3, input?: string, deadline = Infinit
   }
 }
 
-async function readyVideoIndex(page: Page) {
+async function readyVideoIndex(page: Page, paused = false) {
   // 同じ URL を入れ直すとキャッシュ内の要素が再利用される。非表示のまま再生を続ける
   // 旧要素を合格にしないよう、見えている VideoMesh (0.66.1) に使われる要素を選ぶ。
-  const index = await page.waitForFunction(() => {
+  const index = await page.waitForFunction((paused) => {
     const { videos, findVisibleVideo } = window.dakPlayback
-    const video = findVisibleVideo((element) => !element.paused && element.readyState >= 2 && !element.error && videos.includes(element))
+    const video = findVisibleVideo((element) => element.paused === paused && element.readyState >= 2 && !element.error && videos.includes(element))
     // waitForFunction は falsy だと待ち続けるので、添字 0 もオブジェクトに入れて返す。
     return video ? { index: videos.indexOf(video) } : null
-  }, undefined, { timeout: 15_000 })
+  }, paused, { timeout: 15_000 })
   const result = await index.jsonValue()
-  if (!result) throw new Error('再生中の動画要素を取得できませんでした')
+  if (!result) throw new Error('指定した再生状態の動画要素を取得できませんでした')
   return result.index
 }
 
@@ -214,7 +223,8 @@ async function observe(page: Page, seconds: number) {
   return page.evaluate((seconds) => new Promise<{
     frames: number
     renderFrames: number
-    videos: { src: string; paused: boolean; currentTime: number; readyState: number; error: string | null; advanced: boolean; moved: boolean }[]
+    standby: boolean
+    videos: { src: string; visible: boolean; paused: boolean; muted: boolean; currentTime: number; readyState: number; error: string | null; advanced: boolean; moved: boolean }[]
   }>((resolve) => {
     const probe = window.dakPlayback
     const elements = probe.videos
@@ -248,17 +258,25 @@ async function observe(page: Page, seconds: number) {
     window.setTimeout(() => {
       clearInterval(timer)
       sample()
-      resolve({ frames, renderFrames, videos: elements.map((video) => ({
-        src: video.src, paused: video.paused, currentTime: video.currentTime, readyState: video.readyState,
-        error: video.error ? `${video.error.code}: ${video.error.message}` : null,
-        advanced: times.get(video)?.advanced ?? false,
-        moved: times.get(video)?.moved ?? false,
-      })) })
+      resolve({
+        frames, renderFrames, standby: probe.standbyVisible(),
+        videos: elements.map((video) => ({
+          src: video.src, visible: probe.findVisibleVideo((element) => element === video) !== undefined,
+          paused: video.paused, muted: video.muted, currentTime: video.currentTime, readyState: video.readyState,
+          error: video.error ? `${video.error.code}: ${video.error.message}` : null,
+          advanced: times.get(video)?.advanced ?? false,
+          moved: times.get(video)?.moved ?? false,
+        })),
+      })
     }, seconds * 1_000)
   }), seconds)
 }
 
 type Observation = Awaited<ReturnType<typeof observe>>
+
+function requireStandby({ standby }: Observation, expected: boolean) {
+  if (standby !== expected) throw new Error(expected ? '待ち受けが出ていません' : '再生中に待ち受けが出ています')
+}
 
 function requirePlaying({ videos }: Observation, index: number) {
   const video = videos[index]
@@ -341,37 +359,62 @@ async function run(page: Page, { preview, video, out, stateDir, badInput }: Retu
     index = await readyVideoIndex(page)
   }
 
-  if (!await step('initial', async () => {}, ({ videos }) => {
-    if (videos.length !== 0) throw new Error('初期状態で動画要素が作られています')
+  if (!await step('initial', async () => {}, (state) => {
+    if (state.videos.length !== 0) throw new Error('初期状態で動画要素が作られています')
+    requireStandby(state, true)
   })) return 1
   if (!await step('open-controls', () => click(page, SURFACE))) return 1
-  if (!await step('play', enterVideo, (state) => requirePlaying(state, index), 2)) return 1
+  const checkPlaying = (state: Observation) => {
+    requirePlaying(state, index)
+    requireStandby(state, false)
+  }
+  if (!await step('play', enterVideo, checkPlaying, 2)) return 1
   if (!await step('pause', async () => {
     await button(PLAY_PAUSE)
     await waitPaused(page, index, true)
     playing = false
-  }, ({ videos }) => {
+  }, (state) => {
+    const { videos } = state
     if (!videos[index]?.paused || videos[index].moved) throw new Error('一時停止しても再生時刻が変わりました')
+    requireStandby(state, true)
   })) return 1
-  if (!await step('resume', async () => {
+  const pressPlay = async () => {
     await button(PLAY_PAUSE)
     await waitPaused(page, index, false)
     playing = true
-  }, (state) => requirePlaying(state, index))) return 1
+  }
+  if (!await step('resume', pressPlay, checkPlaying)) return 1
   if (!await step('bad-input', async () => {
     await button(URL_BUTTON, badInput)
     await page.waitForTimeout(5_000)
     await waitForVideoToDisappear(page)
-  }, ({ renderFrames }) => {
-    if (renderFrames === 0) throw new Error('不正な URL の入力後に描画フレームがありません')
+  }, (state) => {
+    if (state.renderFrames === 0) throw new Error('不正な URL の入力後に描画フレームがありません')
+    requireStandby(state, true)
+    if (state.videos.some((video) => !video.visible && !video.paused && !video.muted)) {
+      throw new Error('見えていない動画の要素が音を出したまま再生しています')
+    }
   })) return 1
   if (!await step('stop', async () => {
     await enterVideo()
-    requirePlaying(await observe(page, 2), index)
+    const state = await observe(page, 2)
+    requirePlaying(state, index)
+    if (state.videos[index].muted) throw new Error('入れ直した動画の音が消えたままです')
     await button(STOP)
     await waitPaused(page, index, true)
     await waitForVideoToDisappear(page)
+    playing = false
+  }, (state) => requireStandby(state, true))) return 1
+  if (!await step('url-after-stop', async () => {
+    await button(URL_BUTTON, video)
+    index = await readyVideoIndex(page, true)
+  }, (state) => {
+    const video = state.videos[index]
+    if (!video?.paused || video.moved) throw new Error('停止後に URL を入れると再生時刻が進みました')
+    if (video.muted) throw new Error('入れ直した動画の音が消えたままです')
+    requireStandby(state, true)
   })) return 1
+  if (!await step('play-after-stop', pressPlay, checkPlaying)) return 1
   return 0
 }
 

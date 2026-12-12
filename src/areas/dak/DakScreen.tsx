@@ -3,6 +3,7 @@ import { useRef } from 'react'
 import type { Group } from 'three'
 import { toThreeDirection, toThreePosition } from '../../lib/coords'
 import { Standby } from './Standby'
+import { useMuteHiddenVideos } from './useMuteHiddenVideos'
 import { useVideoReady } from './useVideoReady'
 
 // content/shell/bundles/dak-frame-v1/fragment.json が参照する DakScreen のメッシュは、
@@ -15,6 +16,7 @@ const yaw = Math.atan2(normal[0], normal[2])
 export function DakScreen() {
   const player = useRef<Group>(null)
   const ready = useVideoReady(player)
+  useMuteHiddenVideos(player)
 
   return (
     <group position={position} rotation={[0, yaw, 0]}>
@@ -22,7 +24,7 @@ export function DakScreen() {
         <VideoPlayer id="dak-screen" width={12} position={[0, 0, 0]} rotation={[0, 0, 0]} volume={0.5} />
       </group>
       {!ready && (
-        <group position={[0, 0, 0.005]}>
+        <group name="dak-standby" position={[0, 0, 0.005]}>
           <Standby />
         </group>
       )}

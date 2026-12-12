@@ -28,7 +28,10 @@ export function Standby() {
           画面を押すと操作パネルが出ます
         </Text>
         <Text color="#d0d8e2" fontFamily="ja" fontSize={44} textAlign="center">
-          URL ボタンから動画の URL を入れると再生します
+          URL ボタンで動画の URL を入れます
+        </Text>
+        <Text color="#d0d8e2" fontFamily="ja" fontSize={44} textAlign="center">
+          止まっているときは再生ボタンを押します
         </Text>
       </Container>
     </Container>
