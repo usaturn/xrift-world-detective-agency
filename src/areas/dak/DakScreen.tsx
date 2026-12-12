@@ -5,8 +5,9 @@ import { toThreeDirection, toThreePosition } from '../../lib/coords'
 import { Standby } from './Standby'
 import { useVideoReady } from './useVideoReady'
 
-// content/shell/bundles/dak-frame-v1/fragment.json の DakScreen は幅 12 m、法線 +X。
-// 板の中心 x = 0.25 より 5 mm 手前の x = 0.255 は flux/DakPlayer.pg の PdfPosition と同じ。
+// content/shell/bundles/dak-frame-v1/fragment.json が参照する DakScreen のメッシュは、
+// 幅 12 m（z = 0.7〜12.7）、法線 +X。板の中心は (0.25, 3.975, 6.7)（y = 0.6〜7.35）。
+// 板の中心から +X 方向へ 5 mm 手前に置く。x = 0.255 は flux/DakPlayer.pg の PdfPosition と同じ。
 const position = toThreePosition([0.255, 3.975, 6.7])
 const normal = toThreeDirection([1, 0, 0])
 const yaw = Math.atan2(normal[0], normal[2])
