@@ -1,4 +1,21 @@
-// signage 区画（看板・案内）。この区画の子が中身を置き換える。いまは何も置かない。
+import { PlacedModel } from '../../lib/PlacedModel'
+import { parsePlacementFile } from '../../lib/placement'
+import { BarMenuFace } from './BarMenuFace'
+import barMenuFrameData from './placements/bar-menu-frame.json'
+import corridorSignsData from './placements/corridor-signs.json'
+import signBandData from './placements/sign-band.json'
+
+const barMenuFrame = parsePlacementFile(barMenuFrameData)
+const corridorSigns = parsePlacementFile(corridorSignsData)
+const signBand = parsePlacementFile(signBandData)
+
 export function SignageArea() {
-  return null
+  return (
+    <>
+      <PlacedModel file={barMenuFrame} />
+      <PlacedModel file={corridorSigns} />
+      <PlacedModel file={signBand} />
+      <BarMenuFace />
+    </>
+  )
 }
