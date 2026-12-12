@@ -23,13 +23,13 @@ import type { World, WorldSlot } from './world.ts'
 export interface ScenePrimitive {
   /** material の component の識別名（移植元のまま。gltf.ts が解決する） */
   readonly material: string
-  readonly positions: Float32Array
-  readonly normals: Float32Array
+  readonly positions: Float32Array<ArrayBuffer>
+  readonly normals: Float32Array<ArrayBuffer>
   /** x, y, z, w */
-  readonly tangents: Float32Array
+  readonly tangents: Float32Array<ArrayBuffer>
   /** glTF の向き（画像の左上が原点） */
-  readonly uvs: Float32Array
-  readonly indices: Uint32Array
+  readonly uvs: Float32Array<ArrayBuffer>
+  readonly indices: Uint32Array<ArrayBuffer>
 }
 
 export interface SceneNode {
@@ -135,7 +135,7 @@ export function bundlePrototypeNames(contentDir: string): ReadonlyMap<string, st
     for (const bundle of fs.readdirSync(bundlesDir).sort()) {
       const fragmentPath = path.join(bundlesDir, bundle, 'fragment.json')
       if (!fs.existsSync(fragmentPath)) continue
-      const fragment = readJson(fragmentPath, 'bundle の fragment.json')
+      const fragment = readJson(fragmentPath, 'bundle の宣言（fragment.json）')
       const prototypes = isRecord(fragment) && isRecord(fragment.prototypes) ? fragment.prototypes : {}
       const directory = `${group}/bundles/${bundle}`
       for (const name of Object.keys(prototypes)) {
@@ -233,10 +233,24 @@ export function collectPlacement(root: WorldSlot, bundlePrototypes: ReadonlySet<
   }
 }
 
+/**
+ * Slot を識別名で探す。そのままの識別名か、`_<16 進 8 桁>` を除いた形（cleanId）で指定できる
+ * （配置データの source.slot には、除いた形を記録する）。
+ */
+export function findSlot(world: World, slotId: string): WorldSlot {
+  const exact = world.slots.get(slotId)
+  if (exact !== undefined) return exact
+  const matches = [...world.slots.values()].filter((slot) => slot.id !== null && cleanId(slot.id) === slotId)
+  if (matches.length === 1) return matches[0]
+  if (matches.length > 1) {
+    throw new ConvertError(`Slot '${slotId}' に当たる識別名が複数あります: ${matches.map((slot) => slot.id).join(', ')}`)
+  }
+  throw new ConvertError(`Slot '${slotId}' が移植元の宣言にありません`)
+}
+
 /** 指定した Slot 1 件を配置として、当たり判定と座席を集める（mesh は扱わない）。 */
 export function collectSlots(world: World, slotId: string): Placement[] {
-  const slot = world.slots.get(slotId)
-  if (slot === undefined) throw new ConvertError(`Slot '${slotId}' が移植元の宣言にありません`)
+  const slot = findSlot(world, slotId)
   return [collectPlacement(slot, new Set(bundlePrototypeNames(world.contentDir).keys()))]
 }
 
@@ -461,7 +475,7 @@ function threeTrs(trs: Trs): Trs {
  */
 export function collectBundle(world: World, selection: BundleSelection): BundleScene {
   const fragmentPath = path.join(world.contentDir, selection.bundle, 'fragment.json')
-  const fragment = readJson(fragmentPath, 'bundle の fragment.json')
+  const fragment = readJson(fragmentPath, 'bundle の宣言（fragment.json）')
   if (!isRecord(fragment) || !isRecord(fragment.prototypes)) {
     throw new ConvertError(`bundle の fragment.json に prototypes がありません: ${fragmentPath}`)
   }
