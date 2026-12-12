@@ -1,8 +1,8 @@
 {
   "world": {
     "distDir": "./dist",
-    "title": "サンプルワールド",
-    "description": "React Three FiberとRapierで作られたサンプルワールドです",
+    "title": "探偵事務所",
+    "description": "夜のサイバーパンクの街にある探偵事務所。Resonite のワールドから移植しました。",
     "thumbnailPath": "thumbnail.png",
     "buildCommand": "npm run build",
     "ignore": [
@@ -26,7 +26,7 @@
     ],
     "physics": {
       "gravity": 9.81,
-      "allowInfiniteJump": true
+      "allowInfiniteJump": false
     },
     "camera": {
       "near": 0.1,
