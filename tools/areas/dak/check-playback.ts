@@ -11,6 +11,7 @@ import type { Vec3 } from '../../../src/lib/coords.ts'
 const USAGE = 'node tools/areas/dak/check-playback.ts --url <開発サーバーの URL> --video <動画の URL> --out <JPEG> --state-dir <画像のディレクトリ> [--bad-input <文字列>]'
 const VIEWPORT = { width: 1280, height: 720 }
 const MAX_BYTES = 300_000
+const MIN_QUALITY = 40 // tools/screenshot/capture.ts と同じ下限。
 
 // content/main.json の cameras にある dak-screen の position と target。
 const VIEW = [...toThreePosition([9, 2, 6.7]), ...toThreePosition([0.25, 3.975, 6.7])]
@@ -34,7 +35,13 @@ type Aim = { position: Vec3; target: Vec3 }
 declare global {
   interface Window {
     __THREE_DEVTOOLS__: EventTarget
-    dakPlayback: { videos: HTMLVideoElement[]; aim: Aim | null; scene: Scene | null }
+    dakPlayback: {
+      videos: HTMLVideoElement[]
+      aim: Aim | null
+      scene: Scene | null
+      renderCount: number
+      findVisibleVideo: (accept?: (video: HTMLVideoElement) => boolean) => HTMLVideoElement | undefined
+    }
   }
 }
 
@@ -79,7 +86,20 @@ function errorMessage(error: unknown): string {
 }
 
 function installPlaybackProbe() {
-  const probe: Window['dakPlayback'] = { videos: [], aim: null, scene: null }
+  const probe: Window['dakPlayback'] = {
+    videos: [], aim: null, scene: null, renderCount: 0,
+    findVisibleVideo(accept = () => true) {
+      let found: HTMLVideoElement | undefined
+      // VideoMesh (0.66.1) のシェーダーを調べる。Suspense が隠した旧映像は対象外。
+      probe.scene?.traverseVisible((object) => {
+        if (found || !(object as Mesh).isMesh) return
+        const material = (object as Mesh).material as ShaderMaterial
+        const video = material.uniforms?.map?.value?.image
+        if (material.visible && video instanceof HTMLVideoElement && accept(video)) found = video
+      })
+      return found
+    },
+  }
   window.dakPlayback = probe
   const createElement = document.createElement
   document.createElement = function (this: Document, tag: string, options?: ElementCreationOptions) {
@@ -98,8 +118,10 @@ function installPlaybackProbe() {
     scene.onBeforeRender = function (...args) {
       beforeRender?.apply(this, args)
       const camera = args[2]
+      // src/dev/ViewOverride.tsx が付ける印で、メインの撮影カメラだけを対象にする。
       if (!camera.userData.viewOverride) return
       probe.scene = scene
+      probe.renderCount++
       if (probe.aim) {
         camera.position.set(...probe.aim.position)
         camera.lookAt(...probe.aim.target)
@@ -166,17 +188,10 @@ async function readyVideoIndex(page: Page) {
   // 同じ URL を入れ直すとキャッシュ内の要素が再利用される。非表示のまま再生を続ける
   // 旧要素を合格にしないよう、見えている VideoMesh (0.66.1) に使われる要素を選ぶ。
   const index = await page.waitForFunction(() => {
-    const { videos, scene } = window.dakPlayback
-    const result = { index: -1 }
-    scene?.traverseVisible((object) => {
-      if (result.index >= 0 || !(object as Mesh).isMesh) return
-      const material = (object as Mesh).material as ShaderMaterial
-      const video = material.uniforms?.map?.value?.image
-      if (!(video instanceof HTMLVideoElement) || video.paused || video.readyState < 2 || video.error) return
-      result.index = videos.indexOf(video)
-    })
+    const { videos, findVisibleVideo } = window.dakPlayback
+    const video = findVisibleVideo((element) => !element.paused && element.readyState >= 2 && !element.error && videos.includes(element))
     // waitForFunction は falsy だと待ち続けるので、添字 0 もオブジェクトに入れて返す。
-    return result.index >= 0 ? result : null
+    return video ? { index: videos.indexOf(video) } : null
   }, undefined, { timeout: 15_000 })
   const result = await index.jsonValue()
   if (!result) throw new Error('再生中の動画要素を取得できませんでした')
@@ -188,12 +203,21 @@ async function waitPaused(page: Page, index: number, paused: boolean) {
     { index, paused }, { timeout: 5_000 })
 }
 
+async function waitForVideoToDisappear(page: Page) {
+  await page.waitForFunction(() => {
+    const { scene, findVisibleVideo } = window.dakPlayback
+    return scene !== null && !findVisibleVideo()
+  }, undefined, { timeout: 5_000 })
+}
+
 async function observe(page: Page, seconds: number) {
   return page.evaluate((seconds) => new Promise<{
     frames: number
+    renderFrames: number
     videos: { src: string; paused: boolean; currentTime: number; readyState: number; error: string | null; advanced: boolean; moved: boolean }[]
   }>((resolve) => {
-    const elements = window.dakPlayback.videos
+    const probe = window.dakPlayback
+    const elements = probe.videos
     const times = new Map<HTMLVideoElement, { previous: number; advanced: boolean; moved: boolean }>()
     const sample = () => {
       for (const video of elements) {
@@ -209,17 +233,22 @@ async function observe(page: Page, seconds: number) {
     // ループの境目で時刻が戻るため、観測区間の前後だけでなく途中でも測る。
     sample()
     let frames = 0
+    let renderFrames = 0
+    const renderStart = probe.renderCount
     const countFrame = () => {
       frames++
       frame = requestAnimationFrame(countFrame)
     }
     let frame = requestAnimationFrame(countFrame)
     const timer = window.setInterval(sample, 100)
-    window.setTimeout(() => cancelAnimationFrame(frame), 1_000)
+    window.setTimeout(() => {
+      cancelAnimationFrame(frame)
+      renderFrames = probe.renderCount - renderStart
+    }, 1_000)
     window.setTimeout(() => {
       clearInterval(timer)
       sample()
-      resolve({ frames, videos: elements.map((video) => ({
+      resolve({ frames, renderFrames, videos: elements.map((video) => ({
         src: video.src, paused: video.paused, currentTime: video.currentTime, readyState: video.readyState,
         error: video.error ? `${video.error.code}: ${video.error.message}` : null,
         advanced: times.get(video)?.advanced ?? false,
@@ -236,12 +265,12 @@ function requirePlaying({ videos }: Observation, index: number) {
   if (!video || video.paused || !video.advanced || video.error) throw new Error('動画の再生時刻が進みませんでした')
 }
 
-async function jpeg(canvas: Locator): Promise<Buffer> {
-  for (let quality = 80; quality >= 0; quality -= 10) {
+async function jpeg(canvas: Locator) {
+  for (let quality = 80; quality >= MIN_QUALITY; quality -= 10) {
     const image = await canvas.screenshot({ type: 'jpeg', quality, timeout: 10_000 })
-    if (image.byteLength <= MAX_BYTES) return image
+    if (image.byteLength <= MAX_BYTES) return { image, quality }
   }
-  throw new Error(`JPEG が上限の ${MAX_BYTES} バイトを超えます`)
+  throw new Error(`品質 ${MIN_QUALITY} でも JPEG が上限の ${MAX_BYTES} バイトを超えます`)
 }
 
 async function run(page: Page, { preview, video, out, stateDir, badInput }: ReturnType<typeof readArgs>) {
@@ -268,9 +297,11 @@ async function run(page: Page, { preview, video, out, stateDir, badInput }: Retu
       try { await action() } catch (error) { errors.push(errorMessage(error)) }
     }
     const imagePath = path.resolve(stateDir, `${++stepNumber}-${name}.jpg`)
+    let imageQuality: number | null = null
     const capture = async () => {
-      const image = await jpeg(canvas)
+      const { image, quality } = await jpeg(canvas)
       await writeFile(imagePath, image)
+      imageQuality = quality
       if (name === 'play' && !errors.length && !pageErrors.length) {
         await mkdir(path.dirname(out), { recursive: true })
         await writeFile(out, image)
@@ -288,7 +319,7 @@ async function run(page: Page, { preview, video, out, stateDir, badInput }: Retu
     // 不正な URL で出る console.error は診断用。未捕捉の例外だけを不合格にする。
     const passed = errors.length === 0 && pageErrors.length === 0
     console.log(JSON.stringify({ step: name, passed, videoCount: observation?.videos.length ?? null,
-      ...observation, pageErrors, consoleErrors: consoleErrors.splice(0), errors, image: imagePath }))
+      ...observation, pageErrors, consoleErrors: consoleErrors.splice(0), errors, image: imagePath, imageQuality }))
     return passed
   }
 
@@ -330,20 +361,26 @@ async function run(page: Page, { preview, video, out, stateDir, badInput }: Retu
   if (!await step('bad-input', async () => {
     await button(URL_BUTTON, badInput)
     await page.waitForTimeout(5_000)
-  }, ({ frames }) => {
-    if (frames === 0) throw new Error('不正な URL の入力後に描画フレームがありません')
+    await waitForVideoToDisappear(page)
+  }, ({ renderFrames }) => {
+    if (renderFrames === 0) throw new Error('不正な URL の入力後に描画フレームがありません')
   })) return 1
   if (!await step('stop', async () => {
     await enterVideo()
     requirePlaying(await observe(page, 2), index)
     await button(STOP)
+    await waitPaused(page, index, true)
+    await waitForVideoToDisappear(page)
   })) return 1
   return 0
 }
 
 async function main(argv: string[]) {
   const options = readArgs(argv)
-  process.env.PLAYWRIGHT_BROWSERS_PATH ||= '/mnt/agent-workspace-cache/ms-playwright'
+  if (!process.env.PLAYWRIGHT_BROWSERS_PATH) {
+    console.error('check-playback: 環境変数 PLAYWRIGHT_BROWSERS_PATH がありません（Chromium の置き場所を指定してください）')
+    return 1
+  }
   const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] })
   try {
     const page = await browser.newPage({ viewport: VIEWPORT })
