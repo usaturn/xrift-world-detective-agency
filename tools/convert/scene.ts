@@ -38,6 +38,8 @@ export interface SceneNode {
   /** 配置の root からの相対変換（three.js の座標） */
   readonly relative: Trs
   readonly primitives: readonly ScenePrimitive[]
+  /** 移植元の mesh のファイル（content/ からの相対パス。check が頂点を照合するのに使い、出力には書かない） */
+  readonly meshFile: string
   /** 置き換えた長さ 0 の接線の数 */
   readonly replacedTangents: number
   /** 置き換えた長さ 0 の法線の数 */
@@ -63,6 +65,8 @@ export interface BundleScene {
   readonly candidates: readonly (readonly string[])[]
   /** 配置ごとの、nodes と同じ並びの renderer の Slot */
   readonly sources: readonly (readonly WorldSlot[])[]
+  /** 配置ごとの root の Slot（placements と同じ並び） */
+  readonly roots: readonly WorldSlot[]
 }
 
 const DEGENERATE = 1e-6
@@ -295,14 +299,14 @@ function collectRenderers(
   return renderers
 }
 
-interface SourceVertex {
+export interface SourceVertex {
   readonly position: Vec3
   readonly normal: Vec3
   readonly tangent: Quat
   readonly uv: readonly [number, number]
 }
 
-interface SourceMesh {
+export interface SourceMesh {
   readonly vertices: readonly SourceVertex[]
   /** submesh ごとの頂点の番号（3 つずつ） */
   readonly submeshes: readonly (readonly number[])[]
@@ -552,7 +556,7 @@ export function collectBundle(world: World, selection: BundleSelection): BundleS
       throw new ConvertError(`bundle '${selection.bundle}' の assets.${renderer.asset} に source がありません`)
     }
     const mesh = convertMesh(readSourceMesh(world.contentDir, asset.source), renderer.materials, `mesh '${renderer.name}'`)
-    return { name: renderer.name, relative: threeTrs(relatives[0][index]), ...mesh }
+    return { name: renderer.name, relative: threeTrs(relatives[0][index]), meshFile: asset.source, ...mesh }
   })
 
   return {
@@ -561,5 +565,6 @@ export function collectBundle(world: World, selection: BundleSelection): BundleS
     meshes: nodes.map((node) => node.name),
     candidates,
     sources: selected.map((renderers) => renderers.map((renderer) => renderer.slot)),
+    roots,
   }
 }

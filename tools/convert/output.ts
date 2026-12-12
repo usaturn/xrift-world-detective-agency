@@ -2,7 +2,18 @@
 
 import fs from 'node:fs'
 import path from 'node:path'
+import type { AreaName } from '../../src/lib/areas.ts'
 import type { ColliderShape, PlacementFile } from '../../src/lib/placement.ts'
+
+/** GLB の既定の出力先（区画の規則。docs/porting.md） */
+export function defaultOutPublic(area: AreaName): string {
+  return path.join('public', area)
+}
+
+/** 配置データの既定の出力先 */
+export function defaultOutSrc(area: AreaName): string {
+  return path.join('src', 'areas', area, 'placements')
+}
 
 function orderCollider(collider: ColliderShape): ColliderShape {
   return collider.shape === 'box'

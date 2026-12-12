@@ -6,11 +6,13 @@ import type { PlacementFile } from '../../src/lib/placement.ts'
 import { ConvertError } from './errors.ts'
 import { buildGlb } from './gltf.ts'
 import { cleanId } from './names.ts'
-import { serializePlacementFile, writeOutputs } from './output.ts'
+import { defaultOutPublic, defaultOutSrc, serializePlacementFile, writeOutputs } from './output.ts'
 import type { BundleSelection } from './scene.ts'
 import { collectBundle, collectSlots, findSlot } from './scene.ts'
 import { loadWorld } from './world.ts'
 
+export type { CheckReport } from './check.ts'
+export { checkOutput } from './check.ts'
 export { ConvertError } from './errors.ts'
 export { expandDocument } from './expand.ts'
 export { collectBundle, collectSlots } from './scene.ts'
@@ -50,14 +52,6 @@ export interface ConvertSlotsOptions {
 }
 
 export const DEFAULT_MAX_TEXTURE = 1024
-
-export function defaultOutPublic(area: AreaName): string {
-  return path.join('public', area)
-}
-
-export function defaultOutSrc(area: AreaName): string {
-  return path.join('src', 'areas', area, 'placements')
-}
 
 // 出力名はファイル名になる。ディレクトリの外へ書かないよう、区切りを含む名前を受け付けない
 function outputName(name: string): string {

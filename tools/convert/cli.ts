@@ -5,7 +5,7 @@ import { parseArgs } from 'node:util'
 import type { AreaName } from '../../src/lib/areas.ts'
 import { AREAS, isAreaName } from '../../src/lib/areas.ts'
 import { ConvertError } from './errors.ts'
-import { convertBundle, convertSlots } from './index.ts'
+import { checkOutput, convertBundle, convertSlots } from './index.ts'
 
 const USAGE = `使い方:
   node tools/convert/cli.ts bundle --source <移植元の checkout> --area <区画> --bundle <content/ からの bundle のディレクトリ>
@@ -13,6 +13,8 @@ const USAGE = `使い方:
       [--placement <id>[,<id>...]] [--max-texture <px>] [--out-public <dir>] [--out-src <dir>]
   node tools/convert/cli.ts slots --source <移植元の checkout> --area <区画> --slot <Slot の識別名>
       [--name <出力名>] [--out-src <dir>]
+  node tools/convert/cli.ts check --source <移植元の checkout> --area <区画> --name <出力名>
+      [--out-public <dir>] [--out-src <dir>]
 
 区画: ${AREAS.join(', ')}`
 
@@ -100,11 +102,33 @@ function runSlots(args: readonly string[]): void {
   console.log(`当たり判定: ${result.colliderCount} 件、座席: ${result.seatCount} 件`)
 }
 
+// 出力済みの GLB と配置データを移植元と突き合わせる。基準を外れたら偽を返す
+async function runCheck(args: readonly string[]): Promise<boolean> {
+  const values = parse(args, {
+    source: { type: 'string' },
+    area: { type: 'string' },
+    name: { type: 'string' },
+    'out-public': { type: 'string' },
+    'out-src': { type: 'string' },
+  })
+  const report = await checkOutput({
+    source: required(values.source, 'source'),
+    area: area(values.area),
+    name: required(values.name, 'name'),
+    outPublic: values['out-public'],
+    outSrc: values['out-src'],
+  })
+  for (const line of report.lines) console.log(line)
+  for (const error of report.errors) console.error(`convert: ${error}`)
+  return report.passed
+}
+
 async function main(argv: readonly string[]): Promise<number> {
   const [command, ...rest] = argv
   try {
     if (command === 'bundle') await runBundle(rest)
     else if (command === 'slots') runSlots(rest)
+    else if (command === 'check') return (await runCheck(rest)) ? 0 : 1
     else throw new UsageError(command === undefined ? 'サブコマンドがありません' : `未知のサブコマンド: ${command}`)
     return 0
   } catch (error) {
