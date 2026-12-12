@@ -1,0 +1,251 @@
+{
+  "area": "shell",
+  "model": "packer-pedestal-v1.glb",
+  "source": {
+    "revision": "4d6a09725a5dc8b9abc3c5c7211810b271a1a9d9",
+    "bundle": "shell/bundles/packer-pedestal-v1",
+    "slot": null,
+    "placements": [],
+    "includeMeshes": [],
+    "excludeMeshes": [],
+    "meshes": [
+      "PackerPedestal"
+    ]
+  },
+  "placements": [
+    {
+      "id": "packer-pedestal-1",
+      "name": "PackerPedestal_1",
+      "position": [
+        10.17,
+        0,
+        -6.42
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [
+        {
+          "shape": "cylinder",
+          "center": [
+            10.17,
+            0.35,
+            -6.42
+          ],
+          "radius": 0.25,
+          "height": 0.7,
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "seats": []
+    },
+    {
+      "id": "packer-pedestal-2",
+      "name": "PackerPedestal_2",
+      "position": [
+        14.83,
+        0,
+        -6.42
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [
+        {
+          "shape": "cylinder",
+          "center": [
+            14.83,
+            0.35,
+            -6.42
+          ],
+          "radius": 0.25,
+          "height": 0.7,
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "seats": []
+    },
+    {
+      "id": "packer-pedestal-3",
+      "name": "PackerPedestal_3",
+      "position": [
+        10.17,
+        0,
+        -11.08
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [
+        {
+          "shape": "cylinder",
+          "center": [
+            10.17,
+            0.35,
+            -11.08
+          ],
+          "radius": 0.25,
+          "height": 0.7,
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "seats": []
+    },
+    {
+      "id": "packer-pedestal-4",
+      "name": "PackerPedestal_4",
+      "position": [
+        14.83,
+        0,
+        -11.08
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [
+        {
+          "shape": "cylinder",
+          "center": [
+            14.83,
+            0.35,
+            -11.08
+          ],
+          "radius": 0.25,
+          "height": 0.7,
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "seats": []
+    },
+    {
+      "id": "packer-pedestal-5",
+      "name": "PackerPedestal_5",
+      "position": [
+        8.6,
+        0,
+        -10.4
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [
+        {
+          "shape": "cylinder",
+          "center": [
+            8.6,
+            0.35,
+            -10.4
+          ],
+          "radius": 0.25,
+          "height": 0.7,
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "seats": []
+    },
+    {
+      "id": "packer-pedestal-6",
+      "name": "PackerPedestal_6",
+      "position": [
+        21,
+        0,
+        -8
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [
+        {
+          "shape": "cylinder",
+          "center": [
+            21,
+            0.35,
+            -8
+          ],
+          "radius": 0.25,
+          "height": 0.7,
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "seats": []
+    }
+  ]
+}
