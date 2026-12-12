@@ -1,0 +1,56 @@
+{
+  "area": "furnishings",
+  "model": "trash-bin-v1.glb",
+  "source": {
+    "revision": "4d6a09725a5dc8b9abc3c5c7211810b271a1a9d9",
+    "bundle": "office/bundles/trash-bin-v1",
+    "slot": null,
+    "placements": [],
+    "includeMeshes": [],
+    "excludeMeshes": [],
+    "meshes": [
+      "TrashBin"
+    ]
+  },
+  "placements": [
+    {
+      "id": "trash-bin",
+      "name": "Trash bin",
+      "position": [
+        10.57,
+        0,
+        3.725
+      ],
+      "rotation": [
+        0,
+        -1,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [
+        {
+          "shape": "cylinder",
+          "center": [
+            10.57,
+            0.45,
+            3.725
+          ],
+          "radius": 0.2596,
+          "height": 0.9,
+          "rotation": [
+            0,
+            -1,
+            0,
+            0
+          ]
+        }
+      ],
+      "seats": []
+    }
+  ]
+}

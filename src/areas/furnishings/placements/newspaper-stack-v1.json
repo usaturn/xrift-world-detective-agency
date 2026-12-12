@@ -1,0 +1,39 @@
+{
+  "area": "furnishings",
+  "model": "newspaper-stack-v1.glb",
+  "source": {
+    "revision": "4d6a09725a5dc8b9abc3c5c7211810b271a1a9d9",
+    "bundle": "office/bundles/newspaper-stack-v1",
+    "slot": null,
+    "placements": [],
+    "includeMeshes": [],
+    "excludeMeshes": [],
+    "meshes": [
+      "NewspaperStack"
+    ]
+  },
+  "placements": [
+    {
+      "id": "newspaper-stack",
+      "name": "Newspaper stack",
+      "position": [
+        4.9,
+        0.4,
+        -7
+      ],
+      "rotation": [
+        0,
+        -0.793353,
+        0,
+        0.608761
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [],
+      "seats": []
+    }
+  ]
+}

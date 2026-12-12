@@ -1,0 +1,59 @@
+{
+  "area": "furnishings",
+  "model": "case-board-v1.glb",
+  "source": {
+    "revision": "4d6a09725a5dc8b9abc3c5c7211810b271a1a9d9",
+    "bundle": "office/bundles/case-board-v1",
+    "slot": null,
+    "placements": [],
+    "includeMeshes": [],
+    "excludeMeshes": [],
+    "meshes": [
+      "CaseBoard"
+    ]
+  },
+  "placements": [
+    {
+      "id": "case-board",
+      "name": "Case board",
+      "position": [
+        17.3,
+        0,
+        -8.75
+      ],
+      "rotation": [
+        0,
+        -0.707107,
+        0,
+        0.707107
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "center": [
+            17.3,
+            0.95,
+            -8.75
+          ],
+          "size": [
+            2.0353,
+            1.9,
+            0.5
+          ],
+          "rotation": [
+            0,
+            -0.707107,
+            0,
+            0.707107
+          ]
+        }
+      ],
+      "seats": []
+    }
+  ]
+}

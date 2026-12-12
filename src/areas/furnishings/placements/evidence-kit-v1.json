@@ -1,0 +1,39 @@
+{
+  "area": "furnishings",
+  "model": "evidence-kit-v1.glb",
+  "source": {
+    "revision": "4d6a09725a5dc8b9abc3c5c7211810b271a1a9d9",
+    "bundle": "office/bundles/evidence-kit-v1",
+    "slot": null,
+    "placements": [],
+    "includeMeshes": [],
+    "excludeMeshes": [],
+    "meshes": [
+      "EvidenceKit"
+    ]
+  },
+  "placements": [
+    {
+      "id": "evidence-kit",
+      "name": "Evidence kit",
+      "position": [
+        24.55,
+        1.4,
+        -7.4
+      ],
+      "rotation": [
+        0,
+        -0.707107,
+        0,
+        0.707107
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [],
+      "seats": []
+    }
+  ]
+}

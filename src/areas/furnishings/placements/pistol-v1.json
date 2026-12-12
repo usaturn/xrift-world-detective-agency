@@ -1,0 +1,39 @@
+{
+  "area": "furnishings",
+  "model": "pistol-v1.glb",
+  "source": {
+    "revision": "4d6a09725a5dc8b9abc3c5c7211810b271a1a9d9",
+    "bundle": "office/bundles/pistol-v1",
+    "slot": null,
+    "placements": [],
+    "includeMeshes": [],
+    "excludeMeshes": [],
+    "meshes": [
+      "Pistol"
+    ]
+  },
+  "placements": [
+    {
+      "id": "pistol",
+      "name": "Pistol",
+      "position": [
+        19.5,
+        0.78,
+        -11.3
+      ],
+      "rotation": [
+        0,
+        -0.258819,
+        0,
+        0.965926
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [],
+      "seats": []
+    }
+  ]
+}

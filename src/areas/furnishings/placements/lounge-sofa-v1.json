@@ -1,0 +1,187 @@
+{
+  "area": "furnishings",
+  "model": "lounge-sofa-v1.glb",
+  "source": {
+    "revision": "4d6a09725a5dc8b9abc3c5c7211810b271a1a9d9",
+    "bundle": "office/bundles/lounge-sofa-v1",
+    "slot": null,
+    "placements": [],
+    "includeMeshes": [],
+    "excludeMeshes": [],
+    "meshes": [
+      "LoungeSofa"
+    ]
+  },
+  "placements": [
+    {
+      "id": "lounge-sofa",
+      "name": "Lounge sofa",
+      "position": [
+        7.2,
+        0,
+        -6.7
+      ],
+      "rotation": [
+        0,
+        -0.707107,
+        0,
+        0.707107
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "center": [
+            7.9,
+            0.42,
+            -6.7
+          ],
+          "size": [
+            2.4,
+            0.84,
+            0.5
+          ],
+          "rotation": [
+            0,
+            -0.707107,
+            0,
+            0.707107
+          ]
+        },
+        {
+          "shape": "box",
+          "center": [
+            7.3,
+            0.25,
+            -6.7
+          ],
+          "size": [
+            3.2,
+            0.5,
+            0.7
+          ],
+          "rotation": [
+            0,
+            -0.707107,
+            0,
+            0.707107
+          ]
+        },
+        {
+          "shape": "box",
+          "center": [
+            6.6,
+            0.25,
+            -8.05
+          ],
+          "size": [
+            0.8,
+            0.5,
+            0.75
+          ],
+          "rotation": [
+            0,
+            -0.707107,
+            0,
+            0.707107
+          ]
+        },
+        {
+          "shape": "box",
+          "center": [
+            6.6,
+            0.25,
+            -5.35
+          ],
+          "size": [
+            0.8,
+            0.5,
+            0.75
+          ],
+          "rotation": [
+            0,
+            -0.707107,
+            0,
+            0.707107
+          ]
+        }
+      ],
+      "seats": [
+        {
+          "name": "Seat 1",
+          "position": [
+            7.2067,
+            0.585,
+            -7.8217
+          ],
+          "rotation": [
+            0,
+            -0.906308,
+            0,
+            -0.422618
+          ]
+        },
+        {
+          "name": "Seat 2",
+          "position": [
+            7.5333,
+            0.585,
+            -7.3054
+          ],
+          "rotation": [
+            0,
+            -0.819152,
+            0,
+            -0.573576
+          ]
+        },
+        {
+          "name": "Seat 3",
+          "position": [
+            7.64,
+            0.585,
+            -6.7
+          ],
+          "rotation": [
+            0,
+            -0.707107,
+            0,
+            -0.707107
+          ]
+        },
+        {
+          "name": "Seat 4",
+          "position": [
+            7.5333,
+            0.585,
+            -6.0946
+          ],
+          "rotation": [
+            0,
+            -0.573576,
+            0,
+            -0.819152
+          ]
+        },
+        {
+          "name": "Seat 5",
+          "position": [
+            7.2067,
+            0.585,
+            -5.5783
+          ],
+          "rotation": [
+            0,
+            -0.422618,
+            0,
+            -0.906308
+          ]
+        }
+      ]
+    }
+  ]
+}

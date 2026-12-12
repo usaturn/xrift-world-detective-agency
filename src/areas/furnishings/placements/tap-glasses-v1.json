@@ -1,0 +1,39 @@
+{
+  "area": "furnishings",
+  "model": "tap-glasses-v1.glb",
+  "source": {
+    "revision": "4d6a09725a5dc8b9abc3c5c7211810b271a1a9d9",
+    "bundle": "office/bundles/tap-glasses-v1",
+    "slot": null,
+    "placements": [],
+    "includeMeshes": [],
+    "excludeMeshes": [],
+    "meshes": [
+      "TapGlasses"
+    ]
+  },
+  "placements": [
+    {
+      "id": "tap-glasses",
+      "name": "Tap glasses",
+      "position": [
+        20.8,
+        0.78,
+        -11.25
+      ],
+      "rotation": [
+        0,
+        0.173648,
+        0,
+        0.984808
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [],
+      "seats": []
+    }
+  ]
+}

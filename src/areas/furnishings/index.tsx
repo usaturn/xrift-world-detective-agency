@@ -1,10 +1,16 @@
-// furnishings 区画（家具・小物）。この区画の子が中身を置き換える。いまは見本の boss-desk-v1 だけを置く。
+// furnishings 区画（家具・小物）。tools/areas/furnishings/convert.ts が生成した配置データをもとに、55 種の家具と小物を計 68 か所に置く。
 import { PlacedModel } from '../../lib/PlacedModel'
 import { parsePlacementFile } from '../../lib/placement'
-import bossDeskData from './placements/boss-desk-v1.json'
+import { PLACEMENT_DATA } from './placementFiles'
 
-const bossDesk = parsePlacementFile(bossDeskData)
+const FILES = PLACEMENT_DATA.map(parsePlacementFile)
 
 export function FurnishingsArea() {
-  return <PlacedModel file={bossDesk} />
+  return (
+    <>
+      {FILES.map((file) => (
+        <PlacedModel key={file.source.bundle ?? file.model ?? ''} file={file} />
+      ))}
+    </>
+  )
 }

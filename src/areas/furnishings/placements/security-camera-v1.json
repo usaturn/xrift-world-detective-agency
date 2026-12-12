@@ -1,0 +1,39 @@
+{
+  "area": "furnishings",
+  "model": "security-camera-v1.glb",
+  "source": {
+    "revision": "4d6a09725a5dc8b9abc3c5c7211810b271a1a9d9",
+    "bundle": "office/bundles/security-camera-v1",
+    "slot": null,
+    "placements": [],
+    "includeMeshes": [],
+    "excludeMeshes": [],
+    "meshes": [
+      "SecurityCamera"
+    ]
+  },
+  "placements": [
+    {
+      "id": "security-camera",
+      "name": "Security camera",
+      "position": [
+        24.7988,
+        3.8,
+        0.5
+      ],
+      "rotation": [
+        0,
+        -0.707107,
+        0,
+        0.707107
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [],
+      "seats": []
+    }
+  ]
+}

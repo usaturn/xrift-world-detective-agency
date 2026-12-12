@@ -1,0 +1,88 @@
+{
+  "area": "furnishings",
+  "model": "corridor-bench-v1.glb",
+  "source": {
+    "revision": "4d6a09725a5dc8b9abc3c5c7211810b271a1a9d9",
+    "bundle": "office/bundles/corridor-bench-v1",
+    "slot": null,
+    "placements": [],
+    "includeMeshes": [],
+    "excludeMeshes": [],
+    "meshes": [
+      "CorridorBench"
+    ]
+  },
+  "placements": [
+    {
+      "id": "corridor-bench",
+      "name": "Corridor bench",
+      "position": [
+        17.5,
+        0,
+        0.42
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "center": [
+            17.5,
+            0.336,
+            0.42
+          ],
+          "size": [
+            1.6,
+            0.6721,
+            0.6554
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "seats": [
+        {
+          "name": "Seat 1",
+          "position": [
+            17.17,
+            0.46,
+            0.43
+          ],
+          "rotation": [
+            0,
+            -1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "Seat 2",
+          "position": [
+            17.83,
+            0.46,
+            0.43
+          ],
+          "rotation": [
+            0,
+            -1,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

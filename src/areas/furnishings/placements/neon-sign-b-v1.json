@@ -1,0 +1,39 @@
+{
+  "area": "furnishings",
+  "model": "neon-sign-b-v1.glb",
+  "source": {
+    "revision": "4d6a09725a5dc8b9abc3c5c7211810b271a1a9d9",
+    "bundle": "office/bundles/neon-sign-b-v1",
+    "slot": null,
+    "placements": [],
+    "includeMeshes": [],
+    "excludeMeshes": [],
+    "meshes": [
+      "NeonSignB"
+    ]
+  },
+  "placements": [
+    {
+      "id": "neon-sign-b",
+      "name": "Neon sign B",
+      "position": [
+        24.95,
+        3.62,
+        -4.15
+      ],
+      "rotation": [
+        0,
+        -0.707107,
+        0,
+        0.707107
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [],
+      "seats": []
+    }
+  ]
+}

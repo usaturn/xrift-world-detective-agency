@@ -1,0 +1,56 @@
+{
+  "area": "furnishings",
+  "model": "round-table-v1.glb",
+  "source": {
+    "revision": "4d6a09725a5dc8b9abc3c5c7211810b271a1a9d9",
+    "bundle": "office/bundles/round-table-v1",
+    "slot": null,
+    "placements": [],
+    "includeMeshes": [],
+    "excludeMeshes": [],
+    "meshes": [
+      "RoundTable"
+    ]
+  },
+  "placements": [
+    {
+      "id": "round-table",
+      "name": "Round table",
+      "position": [
+        12.5,
+        0,
+        -8.75
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [
+        {
+          "shape": "cylinder",
+          "center": [
+            12.5,
+            0.375,
+            -8.75
+          ],
+          "radius": 1.6021,
+          "height": 0.75,
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "seats": []
+    }
+  ]
+}

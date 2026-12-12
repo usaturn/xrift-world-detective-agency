@@ -1,0 +1,59 @@
+{
+  "area": "furnishings",
+  "model": "plant-a-v1.glb",
+  "source": {
+    "revision": "4d6a09725a5dc8b9abc3c5c7211810b271a1a9d9",
+    "bundle": "office/bundles/plant-a-v1",
+    "slot": null,
+    "placements": [],
+    "includeMeshes": [],
+    "excludeMeshes": [],
+    "meshes": [
+      "PlantA"
+    ]
+  },
+  "placements": [
+    {
+      "id": "plant-a",
+      "name": "Plant A",
+      "position": [
+        3.4,
+        0,
+        -13.4
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "center": [
+            3.4,
+            0.225,
+            -13.4
+          ],
+          "size": [
+            0.4367,
+            0.4499,
+            0.4522
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "seats": []
+    }
+  ]
+}

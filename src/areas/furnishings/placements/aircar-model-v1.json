@@ -1,0 +1,39 @@
+{
+  "area": "furnishings",
+  "model": "aircar-model-v1.glb",
+  "source": {
+    "revision": "4d6a09725a5dc8b9abc3c5c7211810b271a1a9d9",
+    "bundle": "office/bundles/aircar-model-v1",
+    "slot": null,
+    "placements": [],
+    "includeMeshes": [],
+    "excludeMeshes": [],
+    "meshes": [
+      "AircarModel"
+    ]
+  },
+  "placements": [
+    {
+      "id": "aircar-model",
+      "name": "Aircar model",
+      "position": [
+        20.55,
+        0.78,
+        -11.65
+      ],
+      "rotation": [
+        0,
+        -0.130526,
+        0,
+        0.991445
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [],
+      "seats": []
+    }
+  ]
+}

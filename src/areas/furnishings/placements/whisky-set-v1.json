@@ -1,0 +1,39 @@
+{
+  "area": "furnishings",
+  "model": "whisky-set-v1.glb",
+  "source": {
+    "revision": "4d6a09725a5dc8b9abc3c5c7211810b271a1a9d9",
+    "bundle": "office/bundles/whisky-set-v1",
+    "slot": null,
+    "placements": [],
+    "includeMeshes": [],
+    "excludeMeshes": [],
+    "meshes": [
+      "WhiskySet"
+    ]
+  },
+  "placements": [
+    {
+      "id": "whisky-set",
+      "name": "Whisky set",
+      "position": [
+        22.8,
+        0.83,
+        -4
+      ],
+      "rotation": [
+        0,
+        -0.707107,
+        0,
+        0.707107
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [],
+      "seats": []
+    }
+  ]
+}

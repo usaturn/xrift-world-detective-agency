@@ -1,0 +1,59 @@
+{
+  "area": "furnishings",
+  "model": "bar-counter-v1.glb",
+  "source": {
+    "revision": "4d6a09725a5dc8b9abc3c5c7211810b271a1a9d9",
+    "bundle": "office/bundles/bar-counter-v1",
+    "slot": null,
+    "placements": [],
+    "includeMeshes": [],
+    "excludeMeshes": [],
+    "meshes": [
+      "BarCounter"
+    ]
+  },
+  "placements": [
+    {
+      "id": "bar-counter",
+      "name": "Bar counter",
+      "position": [
+        22.9,
+        0,
+        -4.5
+      ],
+      "rotation": [
+        0,
+        -0.707107,
+        0,
+        0.707107
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "center": [
+            22.9,
+            0.55,
+            -4.5
+          ],
+          "size": [
+            4,
+            1.1,
+            0.9
+          ],
+          "rotation": [
+            0,
+            -0.707107,
+            0,
+            0.707107
+          ]
+        }
+      ],
+      "seats": []
+    }
+  ]
+}
