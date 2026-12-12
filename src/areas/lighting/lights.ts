@@ -69,16 +69,19 @@ const INTENSITY = {
   'light-bar': 5,
   'light-window': 12,
 } satisfies Record<(typeof SOURCE_LIGHTS)[number]['id'], number>
-const PENUMBRA = 0.4 // スポットの中心を残し、円錐の縁をぼかす。
+const PENUMBRA = 0.4 // スポットの中心の明るさを残し、円錐の縁をぼかすようプレビューで調整した。
 
 // Skybox のシェーダーは線形化した色を sRGB に戻さず出力する。
 // 表示色が移植元の SkyTint・GroundColor に近づくよう、プレビューで入力色を補正した。
 export const NIGHT_SKY = { topColor: 0x404b6c, bottomColor: 0x262638 }
 
-// 上の色は移植元の環境光 sh0（線形）。光が直接当たらない床の輪郭が読める強さに調整した。
+// 上下の色の組み合わせと強さをプレビューで調整した。
 export const HEMISPHERE = {
+  // 夜の環境光に合わせ、上の色には移植元の sh0（線形）を採用した。
   skyColor: new Color(0.112, 0.164, 0.277),
+  // 下の色は床からの弱い反射光を表すために選んだ暗い青紫。
   groundColor: 0x141424,
+  // 光が直接当たらない床の輪郭も読める強さにした。
   intensity: 4.2,
 }
 
