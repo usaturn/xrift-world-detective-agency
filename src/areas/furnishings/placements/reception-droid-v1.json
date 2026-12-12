@@ -1,0 +1,59 @@
+{
+  "area": "furnishings",
+  "model": "reception-droid-v1.glb",
+  "source": {
+    "revision": "4d6a09725a5dc8b9abc3c5c7211810b271a1a9d9",
+    "bundle": "office/bundles/reception-droid-v1",
+    "slot": null,
+    "placements": [],
+    "includeMeshes": [],
+    "excludeMeshes": [],
+    "meshes": [
+      "ReceptionDroid"
+    ]
+  },
+  "placements": [
+    {
+      "id": "reception-droid",
+      "name": "Reception droid",
+      "position": [
+        12.7,
+        0,
+        -2.1
+      ],
+      "rotation": [
+        0,
+        -0.707107,
+        0,
+        0.707107
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "center": [
+            12.7,
+            0.85,
+            -2.1
+          ],
+          "size": [
+            0.5485,
+            1.7,
+            0.3341
+          ],
+          "rotation": [
+            0,
+            -0.707107,
+            0,
+            0.707107
+          ]
+        }
+      ],
+      "seats": []
+    }
+  ]
+}

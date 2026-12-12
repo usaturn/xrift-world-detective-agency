@@ -1,0 +1,39 @@
+{
+  "area": "furnishings",
+  "model": "pocketron-v1.glb",
+  "source": {
+    "revision": "4d6a09725a5dc8b9abc3c5c7211810b271a1a9d9",
+    "bundle": "office/bundles/pocketron-v1",
+    "slot": null,
+    "placements": [],
+    "includeMeshes": [],
+    "excludeMeshes": [],
+    "meshes": [
+      "Pocketron"
+    ]
+  },
+  "placements": [
+    {
+      "id": "pocketron",
+      "name": "Pocketron",
+      "position": [
+        10.6,
+        1.01,
+        -2.9
+      ],
+      "rotation": [
+        0,
+        -0.707107,
+        0,
+        0.707107
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [],
+      "seats": []
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "area": "furnishings",
+  "model": "bar-stool-v1.glb",
+  "source": {
+    "revision": "4d6a09725a5dc8b9abc3c5c7211810b271a1a9d9",
+    "bundle": "office/bundles/bar-stool-v1",
+    "slot": null,
+    "placements": [],
+    "includeMeshes": [],
+    "excludeMeshes": [],
+    "meshes": [
+      "BarStool"
+    ]
+  },
+  "placements": [
+    {
+      "id": "bar-stool-0",
+      "name": "Bar stool 0",
+      "position": [
+        21.9,
+        0,
+        -3.3
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [],
+      "seats": [
+        {
+          "name": "Seat",
+          "position": [
+            21.9,
+            0.88,
+            -3.3
+          ],
+          "rotation": [
+            0,
+            -0.707107,
+            0,
+            0.707107
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bar-stool-1",
+      "name": "Bar stool 1",
+      "position": [
+        21.9,
+        0,
+        -4.5
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [],
+      "seats": [
+        {
+          "name": "Seat",
+          "position": [
+            21.9,
+            0.88,
+            -4.5
+          ],
+          "rotation": [
+            0,
+            -0.707107,
+            0,
+            0.707107
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bar-stool-2",
+      "name": "Bar stool 2",
+      "position": [
+        21.9,
+        0,
+        -5.7
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [],
+      "seats": [
+        {
+          "name": "Seat",
+          "position": [
+            21.9,
+            0.88,
+            -5.7
+          ],
+          "rotation": [
+            0,
+            -0.707107,
+            0,
+            0.707107
+          ]
+        }
+      ]
+    }
+  ]
+}

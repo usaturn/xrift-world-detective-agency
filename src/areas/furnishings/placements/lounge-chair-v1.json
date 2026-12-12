@@ -1,0 +1,54 @@
+{
+  "area": "furnishings",
+  "model": "lounge-chair-v1.glb",
+  "source": {
+    "revision": "4d6a09725a5dc8b9abc3c5c7211810b271a1a9d9",
+    "bundle": "office/bundles/lounge-chair-v1",
+    "slot": null,
+    "placements": [],
+    "includeMeshes": [],
+    "excludeMeshes": [],
+    "meshes": [
+      "LoungeChair"
+    ]
+  },
+  "placements": [
+    {
+      "id": "lounge-chair",
+      "name": "Lounge chair",
+      "position": [
+        4.6,
+        0,
+        -3.3
+      ],
+      "rotation": [
+        0,
+        -0.898838,
+        0,
+        0.438281
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [],
+      "seats": [
+        {
+          "name": "Seat",
+          "position": [
+            4.584242,
+            0.51,
+            -3.312316
+          ],
+          "rotation": [
+            0,
+            -0.438281,
+            0,
+            -0.898838
+          ]
+        }
+      ]
+    }
+  ]
+}

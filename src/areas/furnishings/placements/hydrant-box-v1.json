@@ -1,0 +1,59 @@
+{
+  "area": "furnishings",
+  "model": "hydrant-box-v1.glb",
+  "source": {
+    "revision": "4d6a09725a5dc8b9abc3c5c7211810b271a1a9d9",
+    "bundle": "office/bundles/hydrant-box-v1",
+    "slot": null,
+    "placements": [],
+    "includeMeshes": [],
+    "excludeMeshes": [],
+    "meshes": [
+      "HydrantBox"
+    ]
+  },
+  "placements": [
+    {
+      "id": "hydrant-box",
+      "name": "Hydrant box",
+      "position": [
+        1.6,
+        0.5,
+        3.875
+      ],
+      "rotation": [
+        0,
+        -1,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "center": [
+            1.6,
+            1,
+            3.875
+          ],
+          "size": [
+            0.672,
+            1,
+            0.25
+          ],
+          "rotation": [
+            0,
+            -1,
+            0,
+            0
+          ]
+        }
+      ],
+      "seats": []
+    }
+  ]
+}

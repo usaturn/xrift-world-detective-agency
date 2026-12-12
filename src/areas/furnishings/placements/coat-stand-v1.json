@@ -1,0 +1,59 @@
+{
+  "area": "furnishings",
+  "model": "coat-stand-v1.glb",
+  "source": {
+    "revision": "4d6a09725a5dc8b9abc3c5c7211810b271a1a9d9",
+    "bundle": "office/bundles/coat-stand-v1",
+    "slot": null,
+    "placements": [],
+    "includeMeshes": [],
+    "excludeMeshes": [],
+    "meshes": [
+      "CoatStand"
+    ]
+  },
+  "placements": [
+    {
+      "id": "coat-stand",
+      "name": "Coat stand",
+      "position": [
+        4.3,
+        0,
+        -0.7
+      ],
+      "rotation": [
+        0,
+        -1,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "center": [
+            4.3,
+            0.925,
+            -0.6746
+          ],
+          "size": [
+            0.6378,
+            1.85,
+            0.6812
+          ],
+          "rotation": [
+            0,
+            -1,
+            0,
+            0
+          ]
+        }
+      ],
+      "seats": []
+    }
+  ]
+}

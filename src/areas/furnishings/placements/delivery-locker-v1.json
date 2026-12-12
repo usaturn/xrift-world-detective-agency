@@ -1,0 +1,59 @@
+{
+  "area": "furnishings",
+  "model": "delivery-locker-v1.glb",
+  "source": {
+    "revision": "4d6a09725a5dc8b9abc3c5c7211810b271a1a9d9",
+    "bundle": "office/bundles/delivery-locker-v1",
+    "slot": null,
+    "placements": [],
+    "includeMeshes": [],
+    "excludeMeshes": [],
+    "meshes": [
+      "DeliveryLocker"
+    ]
+  },
+  "placements": [
+    {
+      "id": "delivery-locker",
+      "name": "Delivery locker",
+      "position": [
+        21.66,
+        0,
+        3.68
+      ],
+      "rotation": [
+        0,
+        -1,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "center": [
+            21.66,
+            0.95,
+            3.68
+          ],
+          "size": [
+            1.3285,
+            1.9,
+            0.6
+          ],
+          "rotation": [
+            0,
+            -1,
+            0,
+            0
+          ]
+        }
+      ],
+      "seats": []
+    }
+  ]
+}

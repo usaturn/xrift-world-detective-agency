@@ -1,0 +1,54 @@
+{
+  "area": "furnishings",
+  "model": "boss-chair-v1.glb",
+  "source": {
+    "revision": "4d6a09725a5dc8b9abc3c5c7211810b271a1a9d9",
+    "bundle": "office/bundles/boss-chair-v1",
+    "slot": null,
+    "placements": [],
+    "includeMeshes": [],
+    "excludeMeshes": [],
+    "meshes": [
+      "BossChair"
+    ]
+  },
+  "placements": [
+    {
+      "id": "boss-chair",
+      "name": "Boss chair",
+      "position": [
+        19.8,
+        0,
+        -12.9
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [],
+      "seats": [
+        {
+          "name": "Seat",
+          "position": [
+            19.8,
+            0.63,
+            -12.9
+          ],
+          "rotation": [
+            0,
+            -1,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

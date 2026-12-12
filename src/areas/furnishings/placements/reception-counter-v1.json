@@ -1,0 +1,59 @@
+{
+  "area": "furnishings",
+  "model": "reception-counter-v1.glb",
+  "source": {
+    "revision": "4d6a09725a5dc8b9abc3c5c7211810b271a1a9d9",
+    "bundle": "office/bundles/reception-counter-v1",
+    "slot": null,
+    "placements": [],
+    "includeMeshes": [],
+    "excludeMeshes": [],
+    "meshes": [
+      "ReceptionCounter"
+    ]
+  },
+  "placements": [
+    {
+      "id": "reception-counter",
+      "name": "Reception counter",
+      "position": [
+        11.2,
+        0,
+        -2.1
+      ],
+      "rotation": [
+        0,
+        -0.707107,
+        0,
+        0.707107
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "center": [
+            11.2,
+            0.55,
+            -2.1
+          ],
+          "size": [
+            3.5594,
+            1.1,
+            1.9646
+          ],
+          "rotation": [
+            0,
+            -0.707107,
+            0,
+            0.707107
+          ]
+        }
+      ],
+      "seats": []
+    }
+  ]
+}

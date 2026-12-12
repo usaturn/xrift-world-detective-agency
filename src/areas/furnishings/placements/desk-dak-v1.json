@@ -1,0 +1,39 @@
+{
+  "area": "furnishings",
+  "model": "desk-dak-v1.glb",
+  "source": {
+    "revision": "4d6a09725a5dc8b9abc3c5c7211810b271a1a9d9",
+    "bundle": "office/bundles/desk-dak-v1",
+    "slot": null,
+    "placements": [],
+    "includeMeshes": [],
+    "excludeMeshes": [],
+    "meshes": [
+      "DeskDak"
+    ]
+  },
+  "placements": [
+    {
+      "id": "desk-dak",
+      "name": "Desk dak",
+      "position": [
+        19.8,
+        0.78,
+        -11.75
+      ],
+      "rotation": [
+        0,
+        -1,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [],
+      "seats": []
+    }
+  ]
+}

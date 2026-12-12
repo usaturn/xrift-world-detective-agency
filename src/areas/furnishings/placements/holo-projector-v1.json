@@ -1,0 +1,39 @@
+{
+  "area": "furnishings",
+  "model": "holo-projector-v1.glb",
+  "source": {
+    "revision": "4d6a09725a5dc8b9abc3c5c7211810b271a1a9d9",
+    "bundle": "office/bundles/holo-projector-v1",
+    "slot": null,
+    "placements": [],
+    "includeMeshes": [],
+    "excludeMeshes": [],
+    "meshes": [
+      "HoloProjector"
+    ]
+  },
+  "placements": [
+    {
+      "id": "holo-projector",
+      "name": "Holo projector",
+      "position": [
+        12.5,
+        0.735,
+        -8.75
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [],
+      "seats": []
+    }
+  ]
+}

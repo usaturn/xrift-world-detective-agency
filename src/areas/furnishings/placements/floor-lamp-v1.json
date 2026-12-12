@@ -1,0 +1,39 @@
+{
+  "area": "furnishings",
+  "model": "floor-lamp-v1.glb",
+  "source": {
+    "revision": "4d6a09725a5dc8b9abc3c5c7211810b271a1a9d9",
+    "bundle": "office/bundles/floor-lamp-v1",
+    "slot": null,
+    "placements": [],
+    "includeMeshes": [],
+    "excludeMeshes": [],
+    "meshes": [
+      "FloorLamp"
+    ]
+  },
+  "placements": [
+    {
+      "id": "floor-lamp",
+      "name": "Floor lamp",
+      "position": [
+        8.4,
+        0,
+        -4.3
+      ],
+      "rotation": [
+        0,
+        0.92388,
+        0,
+        0.382683
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [],
+      "seats": []
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "area": "furnishings",
+  "model": "safe-v1.glb",
+  "source": {
+    "revision": "4d6a09725a5dc8b9abc3c5c7211810b271a1a9d9",
+    "bundle": "office/bundles/safe-v1",
+    "slot": null,
+    "placements": [],
+    "includeMeshes": [],
+    "excludeMeshes": [],
+    "meshes": [
+      "Safe"
+    ]
+  },
+  "placements": [
+    {
+      "id": "safe",
+      "name": "Safe",
+      "position": [
+        24.655,
+        0,
+        -11
+      ],
+      "rotation": [
+        0,
+        -0.707107,
+        0,
+        0.707107
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "center": [
+            24.655,
+            0.5,
+            -11
+          ],
+          "size": [
+            0.734,
+            1,
+            0.65
+          ],
+          "rotation": [
+            0,
+            -0.707107,
+            0,
+            0.707107
+          ]
+        }
+      ],
+      "seats": []
+    }
+  ]
+}

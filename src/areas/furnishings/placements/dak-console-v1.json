@@ -1,0 +1,59 @@
+{
+  "area": "furnishings",
+  "model": "dak-console-v1.glb",
+  "source": {
+    "revision": "4d6a09725a5dc8b9abc3c5c7211810b271a1a9d9",
+    "bundle": "office/bundles/dak-console-v1",
+    "slot": null,
+    "placements": [],
+    "includeMeshes": [],
+    "excludeMeshes": [],
+    "meshes": [
+      "DakConsole"
+    ]
+  },
+  "placements": [
+    {
+      "id": "dak-console",
+      "name": "DAK console",
+      "position": [
+        0.75,
+        0,
+        -6.7
+      ],
+      "rotation": [
+        0,
+        0.707107,
+        0,
+        0.707107
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "center": [
+            0.75,
+            0.275,
+            -6.7
+          ],
+          "size": [
+            4,
+            0.55,
+            0.7
+          ],
+          "rotation": [
+            0,
+            0.707107,
+            0,
+            0.707107
+          ]
+        }
+      ],
+      "seats": []
+    }
+  ]
+}

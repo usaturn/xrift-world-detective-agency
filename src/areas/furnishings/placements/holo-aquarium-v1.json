@@ -1,0 +1,59 @@
+{
+  "area": "furnishings",
+  "model": "holo-aquarium-v1.glb",
+  "source": {
+    "revision": "4d6a09725a5dc8b9abc3c5c7211810b271a1a9d9",
+    "bundle": "office/bundles/holo-aquarium-v1",
+    "slot": null,
+    "placements": [],
+    "includeMeshes": [],
+    "excludeMeshes": [],
+    "meshes": [
+      "HoloAquarium"
+    ]
+  },
+  "placements": [
+    {
+      "id": "holo-aquarium",
+      "name": "Holo aquarium",
+      "position": [
+        5.6,
+        0,
+        -15
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "center": [
+            5.6,
+            0.5,
+            -15
+          ],
+          "size": [
+            1.1,
+            1,
+            0.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "seats": []
+    }
+  ]
+}

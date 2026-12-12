@@ -1,0 +1,39 @@
+{
+  "area": "furnishings",
+  "model": "document-pile-v1.glb",
+  "source": {
+    "revision": "4d6a09725a5dc8b9abc3c5c7211810b271a1a9d9",
+    "bundle": "office/bundles/document-pile-v1",
+    "slot": null,
+    "placements": [],
+    "includeMeshes": [],
+    "excludeMeshes": [],
+    "meshes": [
+      "DocumentPile"
+    ]
+  },
+  "placements": [
+    {
+      "id": "document-pile",
+      "name": "Document pile",
+      "position": [
+        19.05,
+        0.78,
+        -11.6
+      ],
+      "rotation": [
+        0,
+        -0.087156,
+        0,
+        0.996195
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [],
+      "seats": []
+    }
+  ]
+}

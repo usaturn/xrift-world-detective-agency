@@ -1,0 +1,59 @@
+{
+  "area": "furnishings",
+  "model": "mirror-v1.glb",
+  "source": {
+    "revision": "4d6a09725a5dc8b9abc3c5c7211810b271a1a9d9",
+    "bundle": "office/bundles/mirror-v1",
+    "slot": null,
+    "placements": [],
+    "includeMeshes": [],
+    "excludeMeshes": [],
+    "meshes": [
+      "Mirror"
+    ]
+  },
+  "placements": [
+    {
+      "id": "mirror",
+      "name": "Mirror",
+      "position": [
+        2.6,
+        0,
+        -0.5
+      ],
+      "rotation": [
+        0,
+        -1,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "center": [
+            2.6,
+            0.95,
+            -0.5
+          ],
+          "size": [
+            0.7215,
+            1.9,
+            0.4208
+          ],
+          "rotation": [
+            0,
+            -1,
+            0,
+            0
+          ]
+        }
+      ],
+      "seats": []
+    }
+  ]
+}

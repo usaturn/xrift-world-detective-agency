@@ -1,0 +1,59 @@
+{
+  "area": "furnishings",
+  "model": "corridor-planter-v1.glb",
+  "source": {
+    "revision": "4d6a09725a5dc8b9abc3c5c7211810b271a1a9d9",
+    "bundle": "office/bundles/corridor-planter-v1",
+    "slot": null,
+    "placements": [],
+    "includeMeshes": [],
+    "excludeMeshes": [],
+    "meshes": [
+      "CorridorPlanter"
+    ]
+  },
+  "placements": [
+    {
+      "id": "corridor-planter",
+      "name": "Corridor planter",
+      "position": [
+        24.2,
+        0,
+        3.5
+      ],
+      "rotation": [
+        0,
+        -1,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "center": [
+            24.1631,
+            0.2497,
+            3.4942
+          ],
+          "size": [
+            0.6402,
+            0.4994,
+            0.7213
+          ],
+          "rotation": [
+            0,
+            -1,
+            0,
+            0
+          ]
+        }
+      ],
+      "seats": []
+    }
+  ]
+}

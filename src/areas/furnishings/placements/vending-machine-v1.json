@@ -1,0 +1,59 @@
+{
+  "area": "furnishings",
+  "model": "vending-machine-v1.glb",
+  "source": {
+    "revision": "4d6a09725a5dc8b9abc3c5c7211810b271a1a9d9",
+    "bundle": "office/bundles/vending-machine-v1",
+    "slot": null,
+    "placements": [],
+    "includeMeshes": [],
+    "excludeMeshes": [],
+    "meshes": [
+      "VendingMachine"
+    ]
+  },
+  "placements": [
+    {
+      "id": "vending-machine",
+      "name": "Vending machine",
+      "position": [
+        9.68,
+        0,
+        3.58
+      ],
+      "rotation": [
+        0,
+        -1,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "center": [
+            9.68,
+            0.95,
+            3.58
+          ],
+          "size": [
+            1.0676,
+            1.9,
+            0.8
+          ],
+          "rotation": [
+            0,
+            -1,
+            0,
+            0
+          ]
+        }
+      ],
+      "seats": []
+    }
+  ]
+}

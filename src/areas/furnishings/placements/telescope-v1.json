@@ -1,0 +1,59 @@
+{
+  "area": "furnishings",
+  "model": "telescope-v1.glb",
+  "source": {
+    "revision": "4d6a09725a5dc8b9abc3c5c7211810b271a1a9d9",
+    "bundle": "office/bundles/telescope-v1",
+    "slot": null,
+    "placements": [],
+    "includeMeshes": [],
+    "excludeMeshes": [],
+    "meshes": [
+      "Telescope"
+    ]
+  },
+  "placements": [
+    {
+      "id": "telescope",
+      "name": "Telescope",
+      "position": [
+        8.4,
+        0,
+        -15.1
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "center": [
+            8.4,
+            0.4497,
+            -15.1
+          ],
+          "size": [
+            0.7317,
+            0.8994,
+            0.7598
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "seats": []
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "area": "furnishings",
+  "model": "wall-rib-v1.glb",
+  "source": {
+    "revision": "4d6a09725a5dc8b9abc3c5c7211810b271a1a9d9",
+    "bundle": "office/bundles/wall-rib-v1",
+    "slot": null,
+    "placements": [],
+    "includeMeshes": [],
+    "excludeMeshes": [],
+    "meshes": [
+      "WallRib"
+    ]
+  },
+  "placements": [
+    {
+      "id": "wall-rib-0",
+      "name": "Wall rib 0",
+      "position": [
+        24.85,
+        0,
+        -2
+      ],
+      "rotation": [
+        0,
+        -0.707107,
+        0,
+        0.707107
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [],
+      "seats": []
+    },
+    {
+      "id": "wall-rib-1",
+      "name": "Wall rib 1",
+      "position": [
+        24.85,
+        0,
+        -6.3
+      ],
+      "rotation": [
+        0,
+        -0.707107,
+        0,
+        0.707107
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [],
+      "seats": []
+    },
+    {
+      "id": "wall-rib-2",
+      "name": "Wall rib 2",
+      "position": [
+        24.85,
+        0,
+        -8.055
+      ],
+      "rotation": [
+        0,
+        -0.707107,
+        0,
+        0.707107
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [],
+      "seats": []
+    },
+    {
+      "id": "wall-rib-3",
+      "name": "Wall rib 3",
+      "position": [
+        24.85,
+        0,
+        -10.3
+      ],
+      "rotation": [
+        0,
+        -0.707107,
+        0,
+        0.707107
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [],
+      "seats": []
+    }
+  ]
+}

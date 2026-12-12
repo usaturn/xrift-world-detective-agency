@@ -1,0 +1,39 @@
+{
+  "area": "furnishings",
+  "model": "coffee-cup-v1.glb",
+  "source": {
+    "revision": "4d6a09725a5dc8b9abc3c5c7211810b271a1a9d9",
+    "bundle": "office/bundles/coffee-cup-v1",
+    "slot": null,
+    "placements": [],
+    "includeMeshes": [],
+    "excludeMeshes": [],
+    "meshes": [
+      "CoffeeCup"
+    ]
+  },
+  "placements": [
+    {
+      "id": "coffee-cup",
+      "name": "Coffee cup",
+      "position": [
+        4.95,
+        0.4,
+        -6.4
+      ],
+      "rotation": [
+        0,
+        -0.707107,
+        0,
+        0.707107
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [],
+      "seats": []
+    }
+  ]
+}

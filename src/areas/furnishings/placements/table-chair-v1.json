@@ -1,0 +1,313 @@
+{
+  "area": "furnishings",
+  "model": "table-chair-v1.glb",
+  "source": {
+    "revision": "4d6a09725a5dc8b9abc3c5c7211810b271a1a9d9",
+    "bundle": "office/bundles/table-chair-v1",
+    "slot": null,
+    "placements": [],
+    "includeMeshes": [],
+    "excludeMeshes": [],
+    "meshes": [
+      "TableChair"
+    ]
+  },
+  "placements": [
+    {
+      "id": "table-chair-0",
+      "name": "Table chair 0",
+      "position": [
+        13.3036,
+        0,
+        -10.6901
+      ],
+      "rotation": [
+        0,
+        -0.19509,
+        0,
+        0.980785
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [],
+      "seats": [
+        {
+          "name": "Seat",
+          "position": [
+            13.307427,
+            0.64,
+            -10.699339
+          ],
+          "rotation": [
+            0,
+            -0.980785,
+            0,
+            -0.19509
+          ]
+        }
+      ]
+    },
+    {
+      "id": "table-chair-1",
+      "name": "Table chair 1",
+      "position": [
+        14.4401,
+        0,
+        -9.5536
+      ],
+      "rotation": [
+        0,
+        -0.55557,
+        0,
+        0.83147
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [],
+      "seats": [
+        {
+          "name": "Seat",
+          "position": [
+            14.449339,
+            0.64,
+            -9.557427
+          ],
+          "rotation": [
+            0,
+            -0.83147,
+            0,
+            -0.55557
+          ]
+        }
+      ]
+    },
+    {
+      "id": "table-chair-2",
+      "name": "Table chair 2",
+      "position": [
+        14.4401,
+        0,
+        -7.9464
+      ],
+      "rotation": [
+        0,
+        -0.83147,
+        0,
+        0.55557
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [],
+      "seats": [
+        {
+          "name": "Seat",
+          "position": [
+            14.449339,
+            0.64,
+            -7.942573
+          ],
+          "rotation": [
+            0,
+            -0.55557,
+            0,
+            -0.83147
+          ]
+        }
+      ]
+    },
+    {
+      "id": "table-chair-3",
+      "name": "Table chair 3",
+      "position": [
+        13.3036,
+        0,
+        -6.8099
+      ],
+      "rotation": [
+        0,
+        -0.980785,
+        0,
+        0.19509
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [],
+      "seats": [
+        {
+          "name": "Seat",
+          "position": [
+            13.307427,
+            0.64,
+            -6.800661
+          ],
+          "rotation": [
+            0,
+            -0.19509,
+            0,
+            -0.980785
+          ]
+        }
+      ]
+    },
+    {
+      "id": "table-chair-4",
+      "name": "Table chair 4",
+      "position": [
+        11.6964,
+        0,
+        -6.8099
+      ],
+      "rotation": [
+        0,
+        -0.980785,
+        0,
+        -0.19509
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [],
+      "seats": [
+        {
+          "name": "Seat",
+          "position": [
+            11.692573,
+            0.64,
+            -6.800661
+          ],
+          "rotation": [
+            0,
+            0.19509,
+            0,
+            -0.980785
+          ]
+        }
+      ]
+    },
+    {
+      "id": "table-chair-5",
+      "name": "Table chair 5",
+      "position": [
+        10.5599,
+        0,
+        -7.9464
+      ],
+      "rotation": [
+        0,
+        -0.83147,
+        0,
+        -0.55557
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [],
+      "seats": [
+        {
+          "name": "Seat",
+          "position": [
+            10.550661,
+            0.64,
+            -7.942573
+          ],
+          "rotation": [
+            0,
+            0.55557,
+            0,
+            -0.83147
+          ]
+        }
+      ]
+    },
+    {
+      "id": "table-chair-6",
+      "name": "Table chair 6",
+      "position": [
+        10.5599,
+        0,
+        -9.5536
+      ],
+      "rotation": [
+        0,
+        -0.55557,
+        0,
+        -0.83147
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [],
+      "seats": [
+        {
+          "name": "Seat",
+          "position": [
+            10.550661,
+            0.64,
+            -9.557427
+          ],
+          "rotation": [
+            0,
+            0.83147,
+            0,
+            -0.55557
+          ]
+        }
+      ]
+    },
+    {
+      "id": "table-chair-7",
+      "name": "Table chair 7",
+      "position": [
+        11.6964,
+        0,
+        -10.6901
+      ],
+      "rotation": [
+        0,
+        -0.19509,
+        0,
+        -0.980785
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [],
+      "seats": [
+        {
+          "name": "Seat",
+          "position": [
+            11.692573,
+            0.64,
+            -10.699339
+          ],
+          "rotation": [
+            0,
+            0.980785,
+            0,
+            -0.19509
+          ]
+        }
+      ]
+    }
+  ]
+}

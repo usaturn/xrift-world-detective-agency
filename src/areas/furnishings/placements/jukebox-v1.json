@@ -1,0 +1,59 @@
+{
+  "area": "furnishings",
+  "model": "jukebox-v1.glb",
+  "source": {
+    "revision": "4d6a09725a5dc8b9abc3c5c7211810b271a1a9d9",
+    "bundle": "office/bundles/jukebox-v1",
+    "slot": null,
+    "placements": [],
+    "includeMeshes": [],
+    "excludeMeshes": [],
+    "meshes": [
+      "Jukebox"
+    ]
+  },
+  "placements": [
+    {
+      "id": "jukebox",
+      "name": "Jukebox",
+      "position": [
+        24.6,
+        0,
+        -1
+      ],
+      "rotation": [
+        0,
+        -0.707107,
+        0,
+        0.707107
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "center": [
+            24.6,
+            0.8,
+            -1
+          ],
+          "size": [
+            0.7808,
+            1.6,
+            0.6
+          ],
+          "rotation": [
+            0,
+            -0.707107,
+            0,
+            0.707107
+          ]
+        }
+      ],
+      "seats": []
+    }
+  ]
+}

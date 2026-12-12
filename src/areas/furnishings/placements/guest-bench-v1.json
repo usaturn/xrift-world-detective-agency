@@ -1,0 +1,88 @@
+{
+  "area": "furnishings",
+  "model": "guest-bench-v1.glb",
+  "source": {
+    "revision": "4d6a09725a5dc8b9abc3c5c7211810b271a1a9d9",
+    "bundle": "office/bundles/guest-bench-v1",
+    "slot": null,
+    "placements": [],
+    "includeMeshes": [],
+    "excludeMeshes": [],
+    "meshes": [
+      "GuestBench"
+    ]
+  },
+  "placements": [
+    {
+      "id": "guest-bench",
+      "name": "Guest bench",
+      "position": [
+        15.5,
+        0,
+        -0.6
+      ],
+      "rotation": [
+        0,
+        -1,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "center": [
+            15.5,
+            0.225,
+            -0.6
+          ],
+          "size": [
+            1.8,
+            0.45,
+            0.5
+          ],
+          "rotation": [
+            0,
+            -1,
+            0,
+            0
+          ]
+        }
+      ],
+      "seats": [
+        {
+          "name": "Seat 1",
+          "position": [
+            16,
+            0.4,
+            -0.6
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "Seat 2",
+          "position": [
+            15.2,
+            0.4,
+            -0.6
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            -1
+          ]
+        }
+      ]
+    }
+  ]
+}

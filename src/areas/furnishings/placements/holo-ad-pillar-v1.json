@@ -1,0 +1,57 @@
+{
+  "area": "furnishings",
+  "model": "holo-ad-pillar-v1.glb",
+  "source": {
+    "revision": "4d6a09725a5dc8b9abc3c5c7211810b271a1a9d9",
+    "bundle": "office/bundles/holo-ad-pillar-v1",
+    "slot": null,
+    "placements": [],
+    "includeMeshes": [],
+    "excludeMeshes": [],
+    "meshes": [
+      "HoloAdPillar",
+      "Advertising Tube"
+    ]
+  },
+  "placements": [
+    {
+      "id": "holo-ad-pillar",
+      "name": "Holo ad pillar",
+      "position": [
+        2.2,
+        0,
+        0.6
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [
+        {
+          "shape": "cylinder",
+          "center": [
+            2.2,
+            1.3,
+            0.6
+          ],
+          "radius": 0.4381,
+          "height": 2.6,
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "seats": []
+    }
+  ]
+}
