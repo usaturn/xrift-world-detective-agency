@@ -12,7 +12,8 @@ function renew(texture: VideoTexture): void {
   if (!(oldVideo instanceof HTMLVideoElement)) return
 
   const video = document.createElement('video')
-  video.preload = 'none'
+  // VideoPlayer が長さを受け取るのは取り付け時か loadedmetadata のときだけなので、再生前にメタデータを読んでおく。
+  video.preload = 'metadata'
   video.crossOrigin = oldVideo.crossOrigin
   video.loop = oldVideo.loop
   video.playsInline = oldVideo.playsInline
