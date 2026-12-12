@@ -4,6 +4,7 @@ import type { Group } from 'three'
 import { toThreeDirection, toThreePosition } from '../../lib/coords'
 import { Standby } from './Standby'
 import { useMuteHiddenVideos } from './useMuteHiddenVideos'
+import { useRenewDetachedVideos } from './useRenewDetachedVideos'
 import { useVideoReady } from './useVideoReady'
 
 // content/shell/bundles/dak-frame-v1/fragment.json が参照する DakScreen のメッシュは、
@@ -17,6 +18,7 @@ export function DakScreen() {
   const player = useRef<Group>(null)
   const ready = useVideoReady(player)
   useMuteHiddenVideos(player)
+  useRenewDetachedVideos(player)
 
   return (
     <group position={position} rotation={[0, yaw, 0]}>
