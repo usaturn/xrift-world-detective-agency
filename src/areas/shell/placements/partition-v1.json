@@ -1,0 +1,42 @@
+{
+  "area": "shell",
+  "model": "partition-v1.glb",
+  "source": {
+    "revision": "4d6a09725a5dc8b9abc3c5c7211810b271a1a9d9",
+    "bundle": "shell/bundles/partition-v1",
+    "slot": null,
+    "placements": [],
+    "includeMeshes": [],
+    "excludeMeshes": [
+      "PartitionDisplay"
+    ],
+    "meshes": [
+      "PartitionFrame",
+      "PartitionGlass"
+    ]
+  },
+  "placements": [
+    {
+      "id": "shell-partition",
+      "name": "ShellPartition",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [],
+      "seats": []
+    }
+  ]
+}

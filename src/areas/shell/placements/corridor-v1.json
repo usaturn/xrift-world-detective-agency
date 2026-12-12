@@ -1,0 +1,49 @@
+{
+  "area": "shell",
+  "model": "corridor-v1.glb",
+  "source": {
+    "revision": "4d6a09725a5dc8b9abc3c5c7211810b271a1a9d9",
+    "bundle": "shell/bundles/corridor-v1",
+    "slot": null,
+    "placements": [],
+    "includeMeshes": [],
+    "excludeMeshes": [
+      "CorridorAd1",
+      "CorridorAd2",
+      "DirectoryBoard",
+      "Nameplate1",
+      "Nameplate2",
+      "Nameplate3"
+    ],
+    "meshes": [
+      "CorridorCeiling",
+      "CorridorFixtures",
+      "CorridorFloor",
+      "CorridorWall"
+    ]
+  },
+  "placements": [
+    {
+      "id": "shell-corridor",
+      "name": "ShellCorridor",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [],
+      "seats": []
+    }
+  ]
+}
