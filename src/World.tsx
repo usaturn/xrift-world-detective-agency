@@ -1,74 +1,34 @@
-import { SpawnPoint } from '@xrift/world-components'
-import { RigidBody } from '@react-three/rapier'
-import { useRef } from 'react'
-import { Mesh } from 'three'
-import { COLORS, WORLD_CONFIG } from './constants'
+import { CityscapeArea } from './areas/cityscape'
+import { DakArea } from './areas/dak'
+import { DisplaysArea } from './areas/displays'
+import { FurnishingsArea } from './areas/furnishings'
+import { InteractionsArea } from './areas/interactions'
+import { LightingArea } from './areas/lighting'
+import { ShellArea } from './areas/shell'
+import { SignageArea } from './areas/signage'
+import { Spawn } from './components/Spawn'
 
 export interface WorldProps {
   position?: [number, number, number]
   scale?: number
 }
 
+/**
+ * ワールドの入口。区画のコンポーネントとスポーンを並べるだけにする（中身は src/areas/<区画>/ に書く）。
+ * 配置データの座標は、この group の中の座標（World の原点から）を指す。
+ */
 export const World: React.FC<WorldProps> = ({ position = [0, 0, 0], scale = 1 }) => {
-  const groundRef = useRef<Mesh>(null)
-  const worldSize = WORLD_CONFIG.size * scale
-  const wallHeight = WORLD_CONFIG.wallHeight * scale
-  const wallThickness = WORLD_CONFIG.wallThickness * scale
-
   return (
     <group position={position} scale={scale}>
-
-      {/* ========== 環境・照明 ========== */}
-      <ambientLight intensity={0.3} />
-      <directionalLight
-        position={[5, 10, 5]}
-        intensity={1.5}
-        castShadow
-        shadow-mapSize-width={512}
-        shadow-mapSize-height={512}
-        shadow-camera-far={80}
-        shadow-camera-left={-30}
-        shadow-camera-right={30}
-        shadow-camera-top={30}
-        shadow-camera-bottom={-30}
-      />
-      <RigidBody type="fixed" colliders="cuboid" restitution={0} friction={0}>
-        <mesh ref={groundRef} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow>
-          <planeGeometry args={[worldSize, worldSize]} />
-          <meshLambertMaterial color={COLORS.ground} />
-        </mesh>
-      </RigidBody>
-
-      {/* ========== 壁 ========== */}
-      <RigidBody type="fixed" colliders="cuboid" restitution={0} friction={0}>
-        <mesh position={[worldSize / 2, wallHeight / 2, 0]} castShadow>
-          <boxGeometry args={[wallThickness, wallHeight, worldSize]} />
-          <meshLambertMaterial color={COLORS.wall} />
-        </mesh>
-      </RigidBody>
-      <RigidBody type="fixed" colliders="cuboid" restitution={0} friction={0}>
-        <mesh position={[-worldSize / 2, wallHeight / 2, 0]} castShadow>
-          <boxGeometry args={[wallThickness, wallHeight, worldSize]} />
-          <meshLambertMaterial color={COLORS.wall} />
-        </mesh>
-      </RigidBody>
-      <RigidBody type="fixed" colliders="cuboid" restitution={0} friction={0}>
-        <mesh position={[0, wallHeight / 2, worldSize / 2]} castShadow>
-          <boxGeometry args={[worldSize, wallHeight, wallThickness]} />
-          <meshLambertMaterial color={COLORS.wall} />
-        </mesh>
-      </RigidBody>
-      <RigidBody type="fixed" colliders="cuboid" restitution={0} friction={0}>
-        <mesh position={[0, wallHeight / 2, -worldSize / 2]} castShadow>
-          <boxGeometry args={[worldSize, wallHeight, wallThickness]} />
-          <meshLambertMaterial color={COLORS.wall} />
-        </mesh>
-      </RigidBody>
-
-      {/* ========== スポーン ========== */}
-      <group position={[0, 0, 8]}>
-        <SpawnPoint />
-      </group>
+      <ShellArea />
+      <FurnishingsArea />
+      <CityscapeArea />
+      <LightingArea />
+      <InteractionsArea />
+      <DakArea />
+      <DisplaysArea />
+      <SignageArea />
+      <Spawn />
     </group>
   )
 }

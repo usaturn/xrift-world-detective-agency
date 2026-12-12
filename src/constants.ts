@@ -1,10 +1,6 @@
-export const WORLD_CONFIG = {
-  size: 40,
-  wallHeight: 5,
-  wallThickness: 0.5,
-} as const
-
-export const COLORS = {
-  ground: '#90EE90',
-  wall: '#8B4513',
+/** 移植元（Resonite、content/shell.json の Slot `spawn`）の値。three.js の座標へは src/lib/coords.ts で変換する */
+export const SOURCE_SPAWN = {
+  position: [24, 0, -2],
+  rotation: [0, -0.70710678, 0, 0.70710678],
+  radius: 0.8,
 } as const

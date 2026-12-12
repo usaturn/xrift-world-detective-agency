@@ -21,7 +21,8 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit && tsc --noEmit -p tools/tsconfig.json",
     "test": "node --test tools/convert/convert.test.ts",
-    "convert": "node tools/convert/cli.ts"
+    "convert": "node tools/convert/cli.ts",
+    "screenshot": "node tools/screenshot/capture.ts"
   },
   "peerDependencies": {
     "@react-three/drei": "^10.7.3",
