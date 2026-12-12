@@ -18,6 +18,8 @@ function ImageMaterial({ texture, tint: [r, g, b, alpha] }: SurfaceProps) {
       color={[r, g, b]}
       opacity={alpha}
       transparent
+      // 移植元の UnlitMaterial（BlendMode Alpha）と同じく、透明な部分越しに奥の表示面が見えるよう深度を書かない。
+      depthWrite={false}
       side={FrontSide}
       toneMapped={false}
     />
