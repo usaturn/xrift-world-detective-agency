@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1",
+  "include": [
+    "part.json",
+    "kit/bundles/panel-v1/fragment.json"
+  ],
+  "slot": {
+    "key": "root",
+    "name": "Root"
+  },
+  "children": [
+    {
+      "slot": {
+        "key": "yard",
+        "name": "中庭",
+        "position": [10, 0, 0],
+        "rotation": [0, 0.70710678, 0, 0.70710678]
+      },
+      "children": [
+        {
+          "$prototype": "post",
+          "$with": {
+            "key": "post-a",
+            "name": "Post",
+            "position": "${postPosition}",
+            "rotation": [0, 0, 0, 1]
+          }
+        },
+        {
+          "$prototype": "panel",
+          "$with": {
+            "key": "panel-a",
+            "name": "Panel A",
+            "position": [3, 0, 0],
+            "rotation": [0, 0.38268343, 0, 0.92387953]
+          }
+        }
+      ]
+    },
+    {
+      "slot": {
+        "key": "row-${index}",
+        "name": "Row",
+        "position": [0, 1, 0]
+      },
+      "$repeat": {
+        "count": 2,
+        "offset": [0, 0, 5]
+      }
+    }
+  ]
+}

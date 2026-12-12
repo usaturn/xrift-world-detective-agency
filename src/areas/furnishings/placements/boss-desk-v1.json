@@ -1,0 +1,59 @@
+{
+  "area": "furnishings",
+  "model": "boss-desk-v1.glb",
+  "source": {
+    "revision": "4d6a09725a5dc8b9abc3c5c7211810b271a1a9d9",
+    "bundle": "office/bundles/boss-desk-v1",
+    "slot": null,
+    "placements": [],
+    "includeMeshes": [],
+    "excludeMeshes": [],
+    "meshes": [
+      "BossDesk"
+    ]
+  },
+  "placements": [
+    {
+      "id": "boss-desk",
+      "name": "Boss desk",
+      "position": [
+        19.8,
+        0,
+        -11.6
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "center": [
+            19.8,
+            0.39,
+            -11.6
+          ],
+          "size": [
+            2.4,
+            0.78,
+            1.1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "seats": []
+    }
+  ]
+}

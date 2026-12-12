@@ -1,0 +1,90 @@
+{
+  "assets": {
+    "panel-mesh_Panel": {
+      "kind": "mesh",
+      "source": "kit/bundles/panel-v1/mesh_Panel.mesh.json"
+    }
+  },
+  "prototypes": {
+    "panel": {
+      "slot": {
+        "key": "${key}",
+        "name": "${name}",
+        "position": "${position}",
+        "rotation": "${rotation}"
+      },
+      "components": [
+        {
+          "key": "${key}-root",
+          "type": "FrooxEngine.ObjectRoot"
+        }
+      ],
+      "children": [
+        {
+          "slot": {
+            "key": "${key}-object_Panel",
+            "name": "Panel",
+            "position": [0, 0.5, 0],
+            "rotation": [0.70710678, 0, 0, 0.70710678]
+          },
+          "components": [
+            {
+              "key": "${key}-mesh_Panel",
+              "type": "FrooxEngine.StaticMesh",
+              "fields": {
+                "URL": "$asset:panel-mesh_Panel"
+              }
+            },
+            {
+              "key": "${key}-renderer_Panel",
+              "type": "FrooxEngine.MeshRenderer",
+              "fields": {
+                "Mesh": "$component:${key}-mesh_Panel",
+                "Materials": [
+                  "$component:panel-mat_material_Face"
+                ]
+              }
+            }
+          ],
+          "children": [
+            {
+              "slot": {
+                "key": "${key}-collider",
+                "name": "Collider",
+                "position": [0, 0.2, 0]
+              },
+              "components": [
+                {
+                  "key": "${key}-collider_box",
+                  "type": "FrooxEngine.BoxCollider",
+                  "fields": {
+                    "Size": [2, 1, 0.2],
+                    "Offset": [0, 0, 0.1],
+                    "CharacterCollider": true
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "children": [
+    {
+      "slot": {
+        "key": "panel-providers",
+        "name": "panel-providers"
+      },
+      "components": [
+        {
+          "key": "panel-mat_material_Face",
+          "type": "FrooxEngine.PBS_Metallic",
+          "fields": {
+            "AlbedoColor": [0.5, 0.5, 0.5, 1]
+          }
+        }
+      ]
+    }
+  ]
+}

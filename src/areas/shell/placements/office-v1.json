@@ -1,0 +1,43 @@
+{
+  "area": "shell",
+  "model": "office-v1.glb",
+  "source": {
+    "revision": "4d6a09725a5dc8b9abc3c5c7211810b271a1a9d9",
+    "bundle": "shell/bundles/office-v1",
+    "slot": null,
+    "placements": [],
+    "includeMeshes": [],
+    "excludeMeshes": [
+      "SignBand"
+    ],
+    "meshes": [
+      "OfficeCeiling",
+      "OfficeFloor",
+      "OfficeWall"
+    ]
+  },
+  "placements": [
+    {
+      "id": "shell-office",
+      "name": "ShellOffice",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [],
+      "seats": []
+    }
+  ]
+}
