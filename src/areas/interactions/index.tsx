@@ -1,4 +1,16 @@
-// interactions 区画（扉・座席などの操作）。この区画の子が中身を置き換える。いまは何も置かない。
+// interactions 区画（自動ドア・動く小物・座席・鏡）
+import { AutoDoor } from './AutoDoor'
+import { MirrorSurface } from './MirrorSurface'
+import { MovingProps } from './MovingProps'
+import { Seats } from './Seats'
+
 export function InteractionsArea() {
-  return null
+  return (
+    <>
+      <AutoDoor />
+      <MovingProps />
+      <Seats />
+      <MirrorSurface />
+    </>
+  )
 }

@@ -1,0 +1,39 @@
+{
+  "area": "interactions",
+  "model": "cleaning-droid-v1.glb",
+  "source": {
+    "revision": "4d6a09725a5dc8b9abc3c5c7211810b271a1a9d9",
+    "bundle": "office/bundles/cleaning-droid-v1",
+    "slot": null,
+    "placements": [],
+    "includeMeshes": [],
+    "excludeMeshes": [],
+    "meshes": [
+      "CleaningDroid"
+    ]
+  },
+  "placements": [
+    {
+      "id": "cleaning-droid",
+      "name": "Cleaning droid",
+      "position": [
+        13,
+        0,
+        1.6
+      ],
+      "rotation": [
+        0,
+        -0.707107,
+        0,
+        0.707107
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [],
+      "seats": []
+    }
+  ]
+}

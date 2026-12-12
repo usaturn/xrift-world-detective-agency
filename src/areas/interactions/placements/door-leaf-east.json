@@ -1,0 +1,80 @@
+{
+  "area": "interactions",
+  "model": "door-leaf-east.glb",
+  "source": {
+    "revision": "4d6a09725a5dc8b9abc3c5c7211810b271a1a9d9",
+    "bundle": "shell/bundles/door-leaves-v1",
+    "slot": null,
+    "placements": [],
+    "includeMeshes": [
+      "DoorLeafEast"
+    ],
+    "excludeMeshes": [],
+    "meshes": [
+      "DoorLeafEast"
+    ]
+  },
+  "placements": [
+    {
+      "id": "shell-door",
+      "name": "ShellDoor",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "center": [
+            8.125,
+            1.5,
+            0.11
+          ],
+          "size": [
+            1.25,
+            3,
+            0.04
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "shape": "box",
+          "center": [
+            6.875,
+            1.5,
+            0.11
+          ],
+          "size": [
+            1.25,
+            3,
+            0.04
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "seats": []
+    }
+  ]
+}

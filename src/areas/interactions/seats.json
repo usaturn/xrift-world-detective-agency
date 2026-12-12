@@ -1,0 +1,601 @@
+{
+  "source": {
+    "revision": "4d6a09725a5dc8b9abc3c5c7211810b271a1a9d9"
+  },
+  "seats": [
+    {
+      "id": "table-chair-0-seat",
+      "kind": "table-chair",
+      "position": [
+        13.307427,
+        0.64,
+        -10.699339
+      ],
+      "rotation": [
+        0,
+        -0.980785,
+        0,
+        -0.19509
+      ],
+      "touch": {
+        "center": [
+          0,
+          -0.095,
+          -0.095
+        ],
+        "size": [
+          0.36,
+          0.11,
+          0.37
+        ]
+      }
+    },
+    {
+      "id": "table-chair-1-seat",
+      "kind": "table-chair",
+      "position": [
+        14.449339,
+        0.64,
+        -9.557427
+      ],
+      "rotation": [
+        0,
+        -0.83147,
+        0,
+        -0.55557
+      ],
+      "touch": {
+        "center": [
+          0,
+          -0.095,
+          -0.095
+        ],
+        "size": [
+          0.36,
+          0.11,
+          0.37
+        ]
+      }
+    },
+    {
+      "id": "table-chair-2-seat",
+      "kind": "table-chair",
+      "position": [
+        14.449339,
+        0.64,
+        -7.942573
+      ],
+      "rotation": [
+        0,
+        -0.55557,
+        0,
+        -0.83147
+      ],
+      "touch": {
+        "center": [
+          0,
+          -0.095,
+          -0.095
+        ],
+        "size": [
+          0.36,
+          0.11,
+          0.37
+        ]
+      }
+    },
+    {
+      "id": "table-chair-3-seat",
+      "kind": "table-chair",
+      "position": [
+        13.307427,
+        0.64,
+        -6.800661
+      ],
+      "rotation": [
+        0,
+        -0.19509,
+        0,
+        -0.980785
+      ],
+      "touch": {
+        "center": [
+          0,
+          -0.095,
+          -0.095
+        ],
+        "size": [
+          0.36,
+          0.11,
+          0.37
+        ]
+      }
+    },
+    {
+      "id": "table-chair-4-seat",
+      "kind": "table-chair",
+      "position": [
+        11.692573,
+        0.64,
+        -6.800661
+      ],
+      "rotation": [
+        0,
+        0.19509,
+        0,
+        -0.980785
+      ],
+      "touch": {
+        "center": [
+          0,
+          -0.095,
+          -0.095
+        ],
+        "size": [
+          0.36,
+          0.11,
+          0.37
+        ]
+      }
+    },
+    {
+      "id": "table-chair-5-seat",
+      "kind": "table-chair",
+      "position": [
+        10.550661,
+        0.64,
+        -7.942573
+      ],
+      "rotation": [
+        0,
+        0.55557,
+        0,
+        -0.83147
+      ],
+      "touch": {
+        "center": [
+          0,
+          -0.095,
+          -0.095
+        ],
+        "size": [
+          0.36,
+          0.11,
+          0.37
+        ]
+      }
+    },
+    {
+      "id": "table-chair-6-seat",
+      "kind": "table-chair",
+      "position": [
+        10.550661,
+        0.64,
+        -9.557427
+      ],
+      "rotation": [
+        0,
+        0.83147,
+        0,
+        -0.55557
+      ],
+      "touch": {
+        "center": [
+          0,
+          -0.095,
+          -0.095
+        ],
+        "size": [
+          0.36,
+          0.11,
+          0.37
+        ]
+      }
+    },
+    {
+      "id": "table-chair-7-seat",
+      "kind": "table-chair",
+      "position": [
+        11.692573,
+        0.64,
+        -10.699339
+      ],
+      "rotation": [
+        0,
+        0.980785,
+        0,
+        -0.19509
+      ],
+      "touch": {
+        "center": [
+          0,
+          -0.095,
+          -0.095
+        ],
+        "size": [
+          0.36,
+          0.11,
+          0.37
+        ]
+      }
+    },
+    {
+      "id": "lounge-sofa-seat-1",
+      "kind": "lounge-sofa",
+      "position": [
+        7.2067,
+        0.585,
+        -7.8217
+      ],
+      "rotation": [
+        0,
+        -0.906308,
+        0,
+        -0.422618
+      ],
+      "touch": {
+        "center": [
+          0,
+          -0.085,
+          -0.1
+        ],
+        "size": [
+          0.48,
+          0.12,
+          0.49
+        ]
+      }
+    },
+    {
+      "id": "lounge-sofa-seat-2",
+      "kind": "lounge-sofa",
+      "position": [
+        7.5333,
+        0.585,
+        -7.3054
+      ],
+      "rotation": [
+        0,
+        -0.819152,
+        0,
+        -0.573576
+      ],
+      "touch": {
+        "center": [
+          0,
+          -0.085,
+          -0.125
+        ],
+        "size": [
+          0.48,
+          0.12,
+          0.49
+        ]
+      }
+    },
+    {
+      "id": "lounge-sofa-seat-3",
+      "kind": "lounge-sofa",
+      "position": [
+        7.64,
+        0.585,
+        -6.7
+      ],
+      "rotation": [
+        0,
+        -0.707107,
+        0,
+        -0.707107
+      ],
+      "touch": {
+        "center": [
+          0,
+          -0.085,
+          -0.125
+        ],
+        "size": [
+          0.48,
+          0.12,
+          0.49
+        ]
+      }
+    },
+    {
+      "id": "lounge-sofa-seat-4",
+      "kind": "lounge-sofa",
+      "position": [
+        7.5333,
+        0.585,
+        -6.0946
+      ],
+      "rotation": [
+        0,
+        -0.573576,
+        0,
+        -0.819152
+      ],
+      "touch": {
+        "center": [
+          0,
+          -0.085,
+          -0.125
+        ],
+        "size": [
+          0.48,
+          0.12,
+          0.49
+        ]
+      }
+    },
+    {
+      "id": "lounge-sofa-seat-5",
+      "kind": "lounge-sofa",
+      "position": [
+        7.2067,
+        0.585,
+        -5.5783
+      ],
+      "rotation": [
+        0,
+        -0.422618,
+        0,
+        -0.906308
+      ],
+      "touch": {
+        "center": [
+          0,
+          -0.085,
+          -0.1
+        ],
+        "size": [
+          0.48,
+          0.12,
+          0.49
+        ]
+      }
+    },
+    {
+      "id": "lounge-chair-seat",
+      "kind": "lounge-chair",
+      "position": [
+        4.584242,
+        0.51,
+        -3.312316
+      ],
+      "rotation": [
+        0,
+        -0.438281,
+        0,
+        -0.898838
+      ],
+      "touch": {
+        "center": [
+          0,
+          -0.08,
+          -0.145
+        ],
+        "size": [
+          0.5,
+          0.12,
+          0.47
+        ]
+      }
+    },
+    {
+      "id": "boss-chair-seat",
+      "kind": "boss-chair",
+      "position": [
+        19.8,
+        0.63,
+        -12.9
+      ],
+      "rotation": [
+        0,
+        -1,
+        0,
+        0
+      ],
+      "touch": {
+        "center": [
+          0,
+          -0.09,
+          -0.135
+        ],
+        "size": [
+          0.44,
+          0.12,
+          0.49
+        ]
+      }
+    },
+    {
+      "id": "bar-stool-0-seat",
+      "kind": "bar-stool",
+      "position": [
+        21.9,
+        0.88,
+        -3.3
+      ],
+      "rotation": [
+        0,
+        -0.707107,
+        0,
+        0.707107
+      ],
+      "touch": {
+        "center": [
+          0,
+          -0.09,
+          0
+        ],
+        "size": [
+          0.4,
+          0.1,
+          0.4
+        ]
+      }
+    },
+    {
+      "id": "bar-stool-1-seat",
+      "kind": "bar-stool",
+      "position": [
+        21.9,
+        0.88,
+        -4.5
+      ],
+      "rotation": [
+        0,
+        -0.707107,
+        0,
+        0.707107
+      ],
+      "touch": {
+        "center": [
+          0,
+          -0.09,
+          0
+        ],
+        "size": [
+          0.4,
+          0.1,
+          0.4
+        ]
+      }
+    },
+    {
+      "id": "bar-stool-2-seat",
+      "kind": "bar-stool",
+      "position": [
+        21.9,
+        0.88,
+        -5.7
+      ],
+      "rotation": [
+        0,
+        -0.707107,
+        0,
+        0.707107
+      ],
+      "touch": {
+        "center": [
+          0,
+          -0.09,
+          0
+        ],
+        "size": [
+          0.4,
+          0.1,
+          0.4
+        ]
+      }
+    },
+    {
+      "id": "guest-bench-seat-1",
+      "kind": "guest-bench",
+      "position": [
+        16,
+        0.4,
+        -0.6
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        -1
+      ],
+      "touch": {
+        "center": [
+          0,
+          -0.0425,
+          0
+        ],
+        "size": [
+          0.78,
+          0.215,
+          0.53
+        ]
+      }
+    },
+    {
+      "id": "guest-bench-seat-2",
+      "kind": "guest-bench",
+      "position": [
+        15.2,
+        0.4,
+        -0.6
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        -1
+      ],
+      "touch": {
+        "center": [
+          0,
+          -0.0425,
+          0
+        ],
+        "size": [
+          0.78,
+          0.215,
+          0.53
+        ]
+      }
+    },
+    {
+      "id": "corridor-bench-seat-1",
+      "kind": "corridor-bench",
+      "position": [
+        17.17,
+        0.46,
+        0.43
+      ],
+      "rotation": [
+        0,
+        -1,
+        0,
+        0
+      ],
+      "touch": {
+        "center": [
+          0,
+          0.035,
+          -0.1125
+        ],
+        "size": [
+          0.64,
+          0.39,
+          0.445
+        ]
+      }
+    },
+    {
+      "id": "corridor-bench-seat-2",
+      "kind": "corridor-bench",
+      "position": [
+        17.83,
+        0.46,
+        0.43
+      ],
+      "rotation": [
+        0,
+        -1,
+        0,
+        0
+      ],
+      "touch": {
+        "center": [
+          0,
+          0.035,
+          -0.1125
+        ],
+        "size": [
+          0.64,
+          0.39,
+          0.445
+        ]
+      }
+    }
+  ]
+}
