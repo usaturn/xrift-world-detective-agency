@@ -11,6 +11,7 @@ import type { CameraConfig, PhysicsConfig } from '@xrift/world-components'
 import { lazy, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
 import { World } from './World'
+import type { Vec3 } from './lib/coords'
 import xriftConfig from '../xrift.json'
 
 const rootElement = document.getElementById('root')
@@ -26,23 +27,24 @@ const worldConfig = xriftConfig.world as {
   outputBufferType?: string
 }
 
-// 開発時だけの道具（撮影用の視点の指定と、当たり判定の表示。docs/porting.md）。
-// vite build では import.meta.env.DEV が偽に置き換わり、この分岐と動的 import ごと消える
-const ViewOverride = import.meta.env.DEV ? lazy(() => import('./dev/ViewOverride')) : null
-const ColliderOverlay = import.meta.env.DEV ? lazy(() => import('./dev/ColliderOverlay')) : null
-
-// ?view=px,py,pz,tx,ty,tz（カメラの位置と注視点。three.js の座標）。有限の数 6 つでなければ無視する
-function parseView(value: string | null): [number, number, number, number, number, number] | null {
-  if (value === null) return null
-  const parts = value.split(',')
-  if (parts.length !== 6 || !parts.every((part) => /^-?\d+(\.\d+)?$/.test(part))) return null
-  const [px, py, pz, tx, ty, tz] = parts.map(Number)
-  return [px, py, pz, tx, ty, tz]
+// ?view=px,py,pz,tx,ty,tz、?aim=tx,ty,tz（three.js の座標）。不正な指定は無視する。
+function parseCoordinates(value: string | null, length: number): number[] | null {
+  const parts = value?.split(',')
+  if (parts?.length !== length || parts.some((part) => !/^-?\d+(\.\d+)?([eE][+-]?\d+)?$/.test(part))) return null
+  const numbers = parts.map(Number)
+  return numbers.every(Number.isFinite) ? numbers : null
 }
 
 const query = new URLSearchParams(window.location.search)
-const view = parseView(query.get('view'))
+const view = parseCoordinates(query.get('view'), 6) as readonly [...Vec3, ...Vec3] | null
+const aim = parseCoordinates(query.get('aim'), 3) as Vec3 | null
 const showColliders = query.get('colliders') === '1'
+const showStats = query.get('stats') === '1'
+
+// 本番ビルドでは import.meta.env.DEV が偽に置き換わり、動的 import ごと消える。
+const ViewOverride = import.meta.env.DEV && (view || aim) ? lazy(() => import('./dev/ViewOverride')) : null
+const ColliderOverlay = import.meta.env.DEV && showColliders ? lazy(() => import('./dev/ColliderOverlay')) : null
+const RenderStats = import.meta.env.DEV && showStats ? lazy(() => import('./dev/RenderStats')) : null
 
 createRoot(rootElement).render(
   <XRiftProvider baseUrl="/">
@@ -52,14 +54,19 @@ createRoot(rootElement).render(
       outputBufferType={worldConfig.outputBufferType}
     >
       <World />
-      {ViewOverride !== null && view !== null && (
+      {ViewOverride !== null && (
         <Suspense fallback={null}>
-          <ViewOverride view={view} />
+          <ViewOverride view={view} aim={aim} />
         </Suspense>
       )}
-      {ColliderOverlay !== null && showColliders && (
+      {ColliderOverlay !== null && (
         <Suspense fallback={null}>
           <ColliderOverlay />
+        </Suspense>
+      )}
+      {RenderStats !== null && (
+        <Suspense fallback={null}>
+          <RenderStats />
         </Suspense>
       )}
     </DevEnvironment>

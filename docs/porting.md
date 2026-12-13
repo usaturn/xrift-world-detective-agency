@@ -247,6 +247,7 @@ rm -rf -- "${D:?}"
 ```bash
 node tools/screenshot/capture.ts --url http://localhost:<port>/ --out docs/screenshots/<区画>/<名前>.jpg \
     [--view px,py,pz,tx,ty,tz | --source-view px,py,pz,tx,ty,tz] \
+    [--click px,py,pz] [--stats <JSON のパス>] [--mobile] \
     [--wait <秒>] [--width <px>] [--height <px>] [--quality <1〜100>]
 ```
 
@@ -254,13 +255,35 @@ node tools/screenshot/capture.ts --url http://localhost:<port>/ --out docs/scree
 |---|---|---|
 | `--view` | なし | カメラの位置 (px, py, pz) と注視点 (tx, ty, tz)。three.js の座標 |
 | `--source-view` | なし | 同じものを移植元の座標で指定する。`content/main.json` の `cameras` の `position`・`target` をそのまま写せる |
+| `--click` | なし | 移植元の座標で指定した点を、画面中央で狙って押す。押した後は視点を固定せず、プレイヤーの視点で撮る |
+| `--stats` | なし | 描画と位置の測定値を指定したパスに JSON で保存する。`--click` と併用すると、押した後の視点を記録する |
+| `--mobile` | なし | 横向きのタッチ端末を使う。canvas の外にある左下のジョイスティックと右下の操作ボタンも含めて、ページ全体を撮る |
 | `--wait` | `12` | 読み込みを待つ秒数。GLB が大きい区画では延ばす |
 | `--width`・`--height` | `1280`・`720` | 画面の大きさ |
 | `--quality` | `80` | JPEG の品質。300 KB を超えたら 10 ずつ下げて撮り直し、40 でも超えれば終了コード 1 |
 
-- `--view` も `--source-view` も無ければ、スポーンからのプレイヤーの視点で撮る。
-- 画像は JPEG、1 枚 300 KB 以下にして、`docs/screenshots/<区画>/` に置く。
-- 視点の指定は、開発サーバーでだけ効く（URL の `?view=` を `src/dev.tsx` が読む）。`vite preview` やビルドした成果物では効かない。
+- `--view` も `--source-view` も無ければ、スポーン時の位置を使う。`--click` を使うときは、押したい点が操作の届く距離に来るようにカメラの位置を指定する。カメラだけを動かしてもプレイヤーは移動せず、自動ドアや仕切りの反対側の座席の判定には影響しない。
+- 確認用の画像は `.jpg` または `.jpeg`、1 枚 300 KB 以下にして、`docs/screenshots/<区画>/` に置く。サムネイルなどを撮るときは `--out <名前>.png --width 1280 --height 720` と指定する。PNG に JPEG の容量上限や品質指定は適用しない。
+- 視点の指定と描画の測定は開発サーバーでだけ使える。`vite preview` やビルドした成果物では使えない。
+
+### 描画と位置の測定
+
+URL に `?stats=1` を付けると、`RenderStats` が `window.__xriftPortStats` を毎フレーム更新する。`capture.ts --stats <JSON のパス>` は URL にこの指定を足して撮影時の値を保存する。
+
+- `triangles` と `calls` は直前のフレームの描画の合計で、鏡の描画も含む。`geometries` と `textures` はレンダラーが管理するリソースの数。
+- `textureBytes` はシーンが参照する一意なテクスチャの画素数 × 4 バイトの概算（ミップマップ付きは約 4/3 倍）。圧縮後のファイルサイズや GPU の実使用量とは異なる。
+- `camera` と `player` は three.js の座標と移植元の座標を持つ。`player` は当たり判定に使う足元の位置で、取得できなければ `null`。`frame` は測定を始めてから数えたフレーム数。
+
+### 歩行の確認
+
+```bash
+node tools/screenshot/walk.ts --url http://localhost:<port>/ --out-dir <出力先>
+node tools/screenshot/walk.ts --url http://localhost:<port>/ --out-dir <別の出力先> --mobile
+```
+
+デスクトップではスポーンから西向きのまま、廊下・自動ドア・事務所・窓の手前を回ってスポーンへ戻る。途中で仕切り・窓・外壁に向かって押し続け、壁の手前で止まることも確かめる。`--mobile` は方向キーを使わず、ジョイスティックを上へなぞって西へ 1 m 以上進む 1 区間だけを測る。
+
+描画が遅い環境でも観測間隔が広がらないよう、Playwright の仮想時刻を最大 100 ms ずつ進めながらプレイヤーの足元を測る。落下、リスポーンなどによる急な移動、壁の通り抜け、戸の開口を通らなかった場合、終点の範囲外を不合格にする。区間ごとの観測・画像のパス・合否は `<出力先>/walk.json` に残る。不合格の区間があればそこで止まり、終了コード 1 を返す。これは開発サーバーでの確認用で、`npm test` や `verify.sh` には含めない。
 
 ### 当たり判定の表示
 
@@ -274,7 +297,7 @@ node tools/screenshot/capture.ts --url http://localhost:<port>/ --out docs/scree
 
 ### 開発時だけのコード
 
-`DevEnvironment` と、視点の指定や当たり判定の表示に使う `src/dev/` のコンポーネントは、`src/dev.tsx` が `import.meta.env.DEV` のときだけ動的に読み込む。本番の入口は `src/index.tsx` で、開発用のコードはビルドした成果物に入れない。
+`DevEnvironment` と、撮影・描画の測定・当たり判定の表示に使う `src/dev/` のコンポーネントは、`src/dev.tsx` が `import.meta.env.DEV` のときだけ動的に読み込む。本番の入口は `src/index.tsx` で、開発用のコードはビルドした成果物に入れない。
 開発用のコードを変えたときは、`npm run build` が成功した後に次の 2 つを確かめる。
 
 ```sh
