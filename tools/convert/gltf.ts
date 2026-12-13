@@ -11,6 +11,7 @@ import sharp from 'sharp'
 import { ConvertError } from './errors.ts'
 import { cleanName } from './names.ts'
 import type { BundleScene } from './scene.ts'
+import { srgbToLinear } from './unlit.ts'
 import type { World } from './world.ts'
 
 export interface GlbOptions {
@@ -45,10 +46,6 @@ interface MaterialSpec {
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
-}
-
-function srgbToLinear(value: number): number {
-  return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4
 }
 
 function readNumber(value: unknown, fallback: number, where: string): number {

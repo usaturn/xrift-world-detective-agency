@@ -1,8 +1,6 @@
 # 移植の規則（Resonite のワールド → XRift のワールド）
 
-このリポジトリは、Resonite のワールド `usaturn/reso-world-detective-agency` を XRift のワールドへ移植する。
-この文書は、移植の土台（Issue #7）が決めた規則をまとめたもので、区画ごとの移植（親 Issue #6 の第 2 段）はこの規則に従う。
-親 Issue の表とこの文書が食い違うときは、この文書を優先する。
+このリポジトリは、Resonite のワールド `usaturn/reso-world-detective-agency` を XRift に移植したもの。この文書には、移植に使った変換の規則と、移植後に資産を生成・確認する手順をまとめる。
 
 - [1. 移植元の用意と変換](#1-移植元の用意と変換)
 - [2. 区画の規則](#2-区画の規則)
@@ -10,7 +8,7 @@
 - [4. スクリーンショット](#4-スクリーンショット)
 - [5. 大きさの目安](#5-大きさの目安)
 - [6. 秘密検査のための出力の規則](#6-秘密検査のための出力の規則)
-- [7. 凍結するインターフェースと制限](#7-凍結するインターフェースと制限)
+- [7. インターフェースと既知の制限](#7-インターフェースと既知の制限)
 
 ## 1. 移植元の用意と変換
 
@@ -72,10 +70,11 @@ node tools/convert/cli.ts check --source "$SRC" --area <区画> --name <出力�
 `--include-mesh`・`--exclude-mesh`・`--placement` は、カンマ区切りでも、引数の繰り返しでも複数を指定できる。
 
 出力は `<--out-public>/<出力名>.glb` と `<--out-src>/<出力名>.json` の 2 つ（`slots` は JSON だけ）。
-全部を作り終えてから書くので、途中で失敗しても前の出力は壊れない。
+すべての一時ファイルを書き終えてから出力先の名前に変更する。書き込みの途中で失敗しても前の出力は変わらないが、名前の変更の途中で失敗すると、一部だけが新しくなることがある。
+その場合は `check` の成否にかかわらず出力一式を使わず、同じ生成コマンドを成功するまで再実行してから照合する。`check` は GLB と配置データを突き合わせるもので、区画の生成スクリプトが別に書く画像（看板の `bar-menu.jpg` など）や GLB 内のテクスチャの中身は照合しない。
 入力（移植元、bundle、mesh の名前、配置の `id`、Slot、material、テクスチャのファイル）が欠けていれば、欠けたものの名前を標準エラー出力に書いて終了コード 1 で止まる。
 
-**生成した GLB と JSON は手で直さない。** 直したいときは、引数を変えて変換し直す（`check` は、手で直した出力を不合格にする）。
+**生成した GLB と JSON は手で直さない。** 直したいときは、引数を変えて変換し直す。
 変換し直しても、同じ入力・同じ引数なら同じバイト列になる。
 
 区画ごとの変換の手順（コマンドを並べたスクリプトなど）は `tools/areas/<区画>/` に置く。
@@ -153,24 +152,13 @@ node tools/convert/cli.ts check --source "$SRC" --area <区画> --name <出力�
 | `tools/areas/<区画>/` | 区画の変換の手順（スクリプト） |
 | `docs/screenshots/<区画>/` | 区画の確認の画像 |
 
-区画の担当が編集するのは、自分の区画のこの 4 か所（`src/areas/<区画>/`・`public/<区画>/`・`tools/areas/<区画>/`・`docs/screenshots/<区画>/`）だけ。
-共有ファイル（`src/World.tsx`・`src/index.tsx`・`src/dev.tsx`・`src/constants.ts`・`src/components/`・`src/lib/`・`src/dev/`・`tools/convert/`・`tools/screenshot/`・`docs/porting.md`・`scripts/`・設定ファイル）と、ほかの区画のディレクトリは編集しない。
-共有側の不足や不具合は、自分の区画の中で補い、内容を親 Issue #6 にコメントで残す。
+区画ごとに並行して移植した期間は、各担当の編集範囲を自分の区画の 4 ディレクトリ（`src/areas/<区画>/`・`public/<区画>/`・`tools/areas/<区画>/`・`docs/screenshots/<区画>/`）に限っていた。共有側で不足する処理は各区画で補い、親 Issue #6 に記録した。現在のインターフェースと制限は [7 節](#7-インターフェースと既知の制限)を参照。
 
 ### 区画のコンポーネント
 
 `src/areas/<区画>/index.tsx` は、props を取らない関数コンポーネントを、決まった名前で 1 つ export する。
 名前は `ShellArea`・`FurnishingsArea`・`CityscapeArea`・`LightingArea`・`InteractionsArea`・`DakArea`・`DisplaysArea`・`SignageArea`。
-`src/World.tsx` がこの 8 つとスポーンを並べる。中身は区画の担当が書き換える。
-
-いま入っている仮の内容は、区画の担当が置き換えてよい。
-
-| 区画 | 仮の内容 |
-|---|---|
-| `shell` | 見本の `office-v1`（`SignBand` を除く）と、仮の床（事務所と廊下の床の箱 2 つ。廊下の側だけ灰色で描く） |
-| `furnishings` | 見本の `boss-desk-v1` |
-| `lighting` | 全体を照らす仮の光（`ambientLight`・`hemisphereLight`・`directionalLight`） |
-| ほかの 5 つ | 何も置かない |
+`src/World.tsx` がこの 8 つとスポーンを並べる。移植時に使っていた仮の床や照明などは、各区画の実装に置き換えた。
 
 ### 配置データと `PlacedModel`
 
@@ -208,7 +196,7 @@ const url = assetUrl(baseUrl, 'signage', 'board.png') // `${baseUrl}signage/boar
 ## 3. 座標の変換
 
 Resonite（左手系、Y が上、前方が +Z）から three.js（右手系、Y が上、前方が −Z）へ、Z を反転する鏡映で写す。
-式は `src/lib/coords.ts` だけにある。**移植元の値を手で写すときも、変換後の値を書かず、移植元の値をそのまま書いて `src/lib/coords.ts` の関数を通す**（`src/components/Spawn.tsx`、`src/areas/shell/index.tsx` の仮の床が例）。
+式は `src/lib/coords.ts` だけにある。**移植元の値を手で写すときも、変換後の値を書かず、移植元の値をそのまま書いて `src/lib/coords.ts` の関数を通す**（`src/components/Spawn.tsx` が例）。
 
 | 対象 | 変換 | 関数 |
 |---|---|---|
@@ -230,6 +218,8 @@ Resonite（左手系、Y が上、前方が +Z）から three.js（右手系、Y
 ## 4. スクリーンショット
 
 ### 開発サーバー
+
+`npm ci` の後、`npm run dev` で起動し、ログの `Local:` に表示された URL を開く。Vite の `index.html` から `src/dev.tsx` を読み込み、`@xrift/world-components`（`^0.77.1`）の開発用エントリー `@xrift/world-components/dev` から動的に読み込んだ `DevEnvironment` でワールドを表示する。
 
 プレビューのポートは 5173〜5179 を、ほかの worktree と共有する。確認の間だけ起動し、終えたらすぐに自分のプロセスグループだけを止める。
 
@@ -257,6 +247,7 @@ rm -rf -- "${D:?}"
 ```bash
 node tools/screenshot/capture.ts --url http://localhost:<port>/ --out docs/screenshots/<区画>/<名前>.jpg \
     [--view px,py,pz,tx,ty,tz | --source-view px,py,pz,tx,ty,tz] \
+    [--click px,py,pz [--keep-view]] [--stats <JSON のパス>] [--mobile] \
     [--wait <秒>] [--width <px>] [--height <px>] [--quality <1〜100>]
 ```
 
@@ -264,27 +255,61 @@ node tools/screenshot/capture.ts --url http://localhost:<port>/ --out docs/scree
 |---|---|---|
 | `--view` | なし | カメラの位置 (px, py, pz) と注視点 (tx, ty, tz)。three.js の座標 |
 | `--source-view` | なし | 同じものを移植元の座標で指定する。`content/main.json` の `cameras` の `position`・`target` をそのまま写せる |
+| `--click` | なし | 移植元の座標で指定した点を、画面中央で狙って押す。操作できる物に照準が当たらなければ終了コード 1。押した後は視点を固定せず、プレイヤーの視点で撮る |
+| `--keep-view` | なし | `--click` の後も撮影用の視点を保つ。表示枠の切り替えなど、操作した場所をそのまま撮るときに使う |
+| `--stats` | なし | 描画と位置の測定値を指定したパスに JSON で保存する。`--click` と併用すると、押した後の視点を記録する |
+| `--mobile` | なし | 横向きのタッチ端末を使う。canvas の外にある左下のジョイスティックと右下の操作ボタンも含めて、ページ全体を撮る |
 | `--wait` | `12` | 読み込みを待つ秒数。GLB が大きい区画では延ばす |
 | `--width`・`--height` | `1280`・`720` | 画面の大きさ |
 | `--quality` | `80` | JPEG の品質。300 KB を超えたら 10 ずつ下げて撮り直し、40 でも超えれば終了コード 1 |
 
-- `--view` も `--source-view` も無ければ、スポーンからのプレイヤーの視点で撮る。
-- 画像は JPEG、1 枚 300 KB 以下にして、`docs/screenshots/<区画>/` に置く。
-- 視点の指定は、開発サーバーでだけ効く（URL の `?view=` を `src/dev.tsx` が読む）。`vite preview` やビルドした成果物では効かない。
+- `--view` も `--source-view` も無ければ、スポーン時の位置を使う。`--click` を使うときは、押したい点が操作の届く距離に来るようにカメラの位置を指定する。カメラだけを動かしてもプレイヤーは移動しないので、自動ドアは開かず、座席はプレイヤーと仕切りの同じ側にあるものだけ押せる。スポーンは廊下にあるため、撮影コマンドで押せるのは廊下側の座席。
+- 表示枠の切り替えを撮るには、同じ位置から同じ矢印を狙い、押す前は `--source-view` の注視点を矢印の座標にする。押した後は同じ `--source-view` に `--click <矢印の座標> --keep-view` を足す。たとえば仕切りの「次の画像」の矢印なら `--source-view 10.16,1.5,2,9.988,1.487,0.082` を使い、後の撮影には `--click 9.988,1.487,0.082 --keep-view` を足す。
+- 確認用の画像は `.jpg` または `.jpeg`、1 枚 300 KB 以下にして、`docs/screenshots/<区画>/` に置く。サムネイルなどを撮るときは `--out <名前>.png --width 1280 --height 720` と指定する。PNG に JPEG の容量上限や品質指定は適用しない。
+- 視点の指定と描画の測定は開発サーバーでだけ使える。`vite preview` やビルドした成果物では使えない。
+
+### 描画と位置の測定
+
+URL に `?stats=1` を付けると、`RenderStats` が `window.__xriftPortStats` を毎フレーム更新する。`capture.ts --stats <JSON のパス>` は URL にこの指定を足して撮影時の値を保存する。
+
+- `triangles` と `calls` は直前のフレームの描画の合計で、鏡の描画も含む。`geometries` と `textures` はレンダラーが管理するリソースの数。
+- `textureBytes` はシーンが参照する一意なテクスチャの画素数 × 4 バイトの概算（ミップマップ付きは約 4/3 倍）。圧縮後のファイルサイズや GPU の実使用量とは異なる。
+- `camera` と `player` は three.js の座標と移植元の座標を持つ。`player` は当たり判定に使う足元の位置で、取得できなければ `null`。`frame` は測定を始めてから数えたフレーム数。
+
+### 歩行の確認
+
+```bash
+node tools/screenshot/walk.ts --url http://localhost:<port>/ --out-dir <出力先>
+node tools/screenshot/walk.ts --url http://localhost:<port>/ --out-dir <別の出力先> --mobile
+```
+
+デスクトップではスポーンから西向きのまま、廊下・自動ドア・事務所・窓の手前を回ってスポーンへ戻る。途中で仕切り・窓・外壁に向かって押し続け、壁の手前で止まることも確かめる。`--mobile` は方向キーを使わず、ジョイスティックを上へなぞって西へ 1 m 以上進む 1 区間だけを測る。
+
+Playwright の仮想時刻を最大 50 ms ずつ進め、一歩分の移動がプレイヤーの当たり判定の半径を超えない刻みで、フレームごとに足元を測る。壁を押す区間では、壁の内側の面からプレイヤーの半径を引いた位置を基準に、1 ステップ分を超えるめり込みを不合格にする。落下、リスポーンなどによる急な移動、戸の開口を通らなかった場合、終点の範囲外も不合格にする。画像は仮想時刻を止めたまま撮影を待つのではなく、観測したフレームの描画直後に canvas から取得する。区間ごとの観測・画像のパス・合否は `<出力先>/walk.json` に残る。不合格の区間があればそこで止まり、終了コード 1 を返す。これは開発サーバーでの確認用で、`npm test` や `verify.sh` には含めない。
 
 ### 当たり判定の表示
 
 当たり判定は画面に見えないので、URL に `?colliders=1` を付けると、Rapier が実際に持っている当たり判定の形と姿勢が線で出る。
 撮影では `--url 'http://localhost:<port>/?colliders=1'` のように `--url` に付ける（視点の指定と併用できる）。
 線は深度を見ずに最後に描くので、**物の向こう側にある当たり判定の線も透けて見える**。
+カメラが当たり判定の箱の中にあると、手前の面の線が欠けることがある。箱の形を確かめるときは外から撮る。
 
 **回転した当たり判定**を持つ区画は、向きを画面で確かめる。当たり判定と同じ中心・回転・大きさの半透明の mesh を一時的に重ねて描き、線が mesh の輪郭に重なることを、水平に近い向きと見下ろす向きの 2 方向から撮って確かめる（1 方向だけでは、視線を軸とする回転の誤りが現れないことがある）。一時のコードは commit しない。
 土台では、Y 軸まわり 30° の後に X 軸まわり 20° 傾けた箱と、Z 軸まわり 60° 傾けた円柱で、線が mesh に重なることを確かめた（`docs/screenshots/foundation/collider-rotation-1.jpg`・`collider-rotation-2.jpg`）。
 
 ### 開発時だけのコード
 
-視点の指定と当たり判定の表示（`src/dev/`）は、`src/dev.tsx` が `import.meta.env.DEV` のときだけ読み込む。ビルドした成果物には入らない。
-`src/dev/` を変えたときは、`npm run build` の後に `grep -r xrift-port-dev-only dist` が何も出さないことを確かめる。
+`DevEnvironment` と、撮影・描画の測定・当たり判定の表示に使う `src/dev/` のコンポーネントは、`src/dev.tsx` が `import.meta.env.DEV` のときだけ動的に読み込む。本番の入口は `src/index.tsx` で、開発用のコードはビルドした成果物に入れない。
+開発用のコードを変えたときは、`npm run build` が成功した後に次の 2 つを確かめる。
+
+```sh
+grep -rl -e xrift-port-dev-only -e 'function DevEnvironment' -e iwer dist
+
+test ! -e dist/index.html && test ! -e dist/dev.d.ts &&
+  test ! -e dist/dev && test ! -e dist/src
+```
+
+`grep` は何も表示せず終了コード 1（該当なし）、後半の `test` は終了コード 0（4 つとも存在しない）なら合格。`grep` の読み取りエラーは合格にしない。
 
 ## 5. 大きさの目安
 
@@ -301,14 +326,14 @@ node tools/screenshot/capture.ts --url http://localhost:<port>/ --out docs/scree
 | `displays` | 5 MB |
 | `signage` | 3 MB |
 
-見本の実測値（`--max-texture` は既定の 1024）:
+追跡済みの GLB の実測値（`stat -c %s`）:
 
 | 出力 | 大きさ | 内訳 |
 |---|---|---|
 | `public/shell/office-v1.glb` | 89,040 バイト | 頂点 5,800 個ほど、テクスチャなし |
-| `public/furnishings/boss-desk-v1.glb` | 785,992 バイト | 頂点 20,455 個、1024 px のテクスチャ 3 枚（JPEG） |
+| `public/furnishings/boss-desk-v1.glb` | 521,044 バイト | 頂点 20,455 個、長辺 512 px 以下のテクスチャ 3 枚（JPEG） |
 
-テクスチャのある家具は 1 種で 0.7 MB ほどになる。大きさを抑えるには `--max-texture` を下げる。
+テクスチャ付きの家具は、たとえば `boss-desk-v1` なら 1 種で約 0.52 MB。家具の変換スクリプトでは、テクスチャの長辺を 512 px 以下に抑えている。
 
 ## 6. 秘密検査のための出力の規則
 
@@ -320,9 +345,9 @@ commit するファイル（配置データ、GLB の中の JSON、文書、区�
 - 移植元の宣言（`fragment.json` など）を、そのままリポジトリに写さない。
 - 検出されたら、設定で検査を緩めず、出力やコードの形を直す。
 
-## 7. 凍結するインターフェースと制限
+## 7. インターフェースと既知の制限
 
-次の 5 つは、区画ごとの移植（第 2 段）の間は変えない。
+区画ごとの移植（第 2 段）が終わり、次の 5 つのインターフェースは変更できるようになった。変更する場合は、使っている区画や生成スクリプトもあわせて確認する。
 
 1. 区画の名前 8 つ、コンポーネントの名前（`ShellArea` など）、props を取らないこと、`src/World.tsx` からの import のパス（`./areas/<区画>`）。
 2. 配置データの型（`src/lib/placement.ts` の `PlacementFile` など）、読み込みの関数 `parsePlacementFile`、JSON の置き場所（`src/areas/<区画>/placements/<出力名>.json`）。
@@ -335,7 +360,9 @@ commit するファイル（配置データ、GLB の中の JSON、文書、区�
 - **`World` の拡大率:** `WorldProps` の `scale` が 1 でないときの当たり判定は、`@react-three/rapier` の実装を読んで確かめただけで、動かしては確かめていない。開発環境は既定値（原点・拡大率 1）で動く。
 - **スポーンの半径:** 移植元のスポーンには半径（0.8 m）があるが、XRift の `SpawnPoint` に当たる指定が無いので使っていない。
 - **`$recipe`:** 移植元の宣言の `$recipe`（16 か所）は展開しない。その中身（識別名の無い Slot）は、配置にも当たり判定にもならない。
-- **material:** `FrooxEngine.PBS_Metallic` 以外の material を使う renderer は変換できない（識別名を挙げて止まる）。対象から `--exclude-mesh` で除き、区画の中で別に作る。
+- **GLB に変換できる宣言:** 共通の GLB 変換は、bundle に含まれる mesh と `FrooxEngine.PBS_Metallic` の material が対象。bundle に含まれない mesh や `UnlitMaterial` の宣言は扱わない。未対応の material を使う renderer が変換対象にあると、material の識別名を示して変換が止まる。その renderer は `--exclude-mesh` で変換対象から外し、区画の生成スクリプトで扱う。`cityscape` と `signage` は、区画に固有の宣言の読み取りや画像の加工を各スクリプトで行い、`KHR_materials_unlit` の material の組み立てと sRGB から線形への変換には `tools/convert/unlit.ts` を使う。
+- **material の初期値:** `tools/convert/gltf.ts` の `readMaterial` は `fields` を読み、`initialFields` は読まない。偵察ドローンの発光は、`src/areas/interactions/MovingProps.tsx` が飛行中にピーク強度約 1.194 で明滅させる。初期値を変換しても、この明滅の処理は必要になる。
+- **`slots` の探索範囲:** 指定した Slot の下で、bundle の prototype から作られた子 Slot に出会うと、その子 Slot とその配下は対象にしない。そこにある当たり判定や座席は、その bundle の変換で扱う。
 - **拡大率と回転:** 親の拡大率が軸ごとに違い、その子が回転している Slot は、位置・回転・拡大率の組で表せないので止まる（2026-12-12 の移植元には無い）。
 - **当たり判定の形:** 箱と円柱だけを扱う。球・カプセル・mesh の当たり判定は配置データにならない。
 - **`check` が見ないもの:** 法線・接線・material・テクスチャの中身は照合しない。接線の向きは変換のテスト（`npm test`）で代表 1 件を確かめ、見た目は画面で確かめる。

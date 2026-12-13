@@ -13,6 +13,7 @@ import { ConvertError } from '../../convert/index.ts'
 import { cleanName } from '../../convert/names.ts'
 import type { SourceVertex } from '../../convert/scene.ts'
 import { readSourceMesh } from '../../convert/scene.ts'
+import { srgbToLinear } from '../../convert/unlit.ts'
 import type { World, WorldSlot } from '../../convert/world.ts'
 import type { AlphaMode, CityAd, CityImage, CityMaterial, CityNode, CityPrimitive, CityScene } from './model.ts'
 
@@ -119,10 +120,6 @@ function nightValue(drivers: Drivers, id: string, name: 'Texture' | 'TintColor')
   if (values == null) return undefined
   if (!Array.isArray(values)) throw new ConvertError(`'${id}.${name}' に使う ${fieldName} は配列でなければなりません`)
   return values[0]
-}
-
-function srgbToLinear(value: number): number {
-  return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4
 }
 
 function linearTint(value: unknown, where: string): CityMaterial['color'] {

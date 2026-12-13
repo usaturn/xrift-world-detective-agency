@@ -12,6 +12,8 @@ export default defineConfig({
     xriftDev(),
     dts({
       insertTypesEntry: true,
+      entryRoot: 'src',
+      exclude: ['src/dev.tsx', 'src/dev/**'],
     }),
     federation({
       name: 'xrift_xrift_world_detective_agency',
@@ -75,6 +77,9 @@ export default defineConfig({
     }),
   ],
   build: {
+    rollupOptions: {
+      input: [],
+    },
     target: 'esnext',
     minify: false,
     cssCodeSplit: false,

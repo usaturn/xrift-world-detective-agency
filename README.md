@@ -1,160 +1,96 @@
-# XRift World Template
+# 根津探偵事務所
 
-XRiftで動作するWebXRワールドを作成するための公式テンプレートです。
+![夜の街並みが見える探偵事務所のラウンジ](public/thumbnail.png)
 
-## 概要
+## このワールドについて
 
-このテンプレートは、XRift CLIで新しいワールドプロジェクトを作成する際に使用されます。React Three Fiber、Rapier物理エンジン、Three.jsを使用した3Dワールドの基本構成がセットアップ済みで、すぐに開発を始められます。
+夜の街を見渡せる探偵事務所を、廊下からラウンジまで歩いて回れる XRift ワールドです。廊下のベンチに座ったり、表示枠の画像を切り替えたりできます。Resonite の `usaturn/reso-world-detective-agency` を XRift に移植しました。
 
-## このテンプレートに含まれる機能
+| 区画・機能 | スクリーンショット |
+| --- | --- |
+| 建物 | [廊下](docs/screenshots/integration/shell.jpg) |
+| 照明と空 | [夜のラウンジ](docs/screenshots/integration/lighting.jpg) |
+| 遠景と街頭広告 | [窓の外の街並み](docs/screenshots/integration/cityscape.jpg) |
+| 家具と小物 | [室内の家具](docs/screenshots/integration/furnishings.jpg) |
+| DAK | [動画プレーヤー](docs/screenshots/integration/dak.jpg) |
+| 看板と掲示 | [事務所の看板](docs/screenshots/integration/signage.jpg) |
+| 表示枠 | [切り替え前](docs/screenshots/integration/displays.jpg)・[切り替え後](docs/screenshots/integration/displays-next.jpg) |
+| 座席 | [ベンチに座った視点](docs/screenshots/integration/seat.jpg) |
+| 動く小物 | [清掃ドロイド](docs/screenshots/integration/moving-droid.jpg)・[偵察ドローン](docs/screenshots/integration/moving-drone.jpg) |
+| 自動ドア | [戸が開いたところ](docs/screenshots/integration/walk/enter-office.jpg) |
+| モバイル | [タッチ操作の画面](docs/screenshots/integration/mobile.jpg) |
 
-- **React Three Fiber**: Reactコンポーネントとして3Dシーンを構築
-- **Rapier物理エンジン**: リアルな物理演算（衝突判定、重力など）
-- **Three.js**: WebGLベースの3Dグラフィックス
-- **Module Federation**: XRiftプラットフォームでの動的読み込み対応（`three/addons` を shared 依存として利用可能）
-- **TypeScript**: 型安全な開発環境
-- **サンプルワールド**: 物理演算やオブジェクト配置の実装例
+## 遊び方
 
-## 使い方
+| 操作 | PC | モバイル |
+| --- | --- | --- |
+| 移動 | W / A / S / D | 左下のジョイスティック |
+| 視点を動かす | 画面をクリックしてからマウスを動かす | 画面をなぞる |
+| ワールド内の物を操作する | 照準を合わせてクリック | 照準を合わせて右下の「インタラクト」を押す |
+| ジャンプ | Space | 右下の「ジャンプ」を押す |
 
-### 1. XRift CLIをインストール
+ベンチ、表示枠の矢印、DAK の画面は「ワールド内の物を操作する」の入力で使えます。座席から立つときは XRift の標準操作どおり、ジャンプの入力を使います。PC では Esc でマウスロックを解除できます。
 
-```bash
-npm install -g @xrift/cli
-```
-
-### 2. XRiftにログイン
-
-```bash
-xrift login
-```
-
-### 3. 新しいワールドプロジェクトを作成
-
-```bash
-xrift create world my-world
-```
-
-### 4. 開発サーバーを起動
+## 開発
 
 ```bash
-cd my-world
-npm install
+npm ci
 npm run dev
 ```
 
-ブラウザで http://localhost:5173 を開くと、一人称視点でワールドを確認できます。
+ログの `Local:` に表示された URL をブラウザで開きます。開発サーバーは Ctrl-C で停止します。
 
-| 操作 | キー |
-|------|------|
-| 視点操作 | 画面クリックでマウスロック → マウス移動 |
-| 移動 | W / A / S / D |
-| 上昇 / 下降 | E・Space / Q |
-| インタラクト | 照準を合わせてクリック |
-| マウスロック解除 | ESC |
+検証はリポジトリのルートで `./scripts/verify.sh` を実行します。依存の導入、型チェック、テスト、ビルド、`xrift check` を行います。Node v24、PATH 上の XRift CLI（版は [`scripts/template-assets.json`](scripts/template-assets.json) の `cli`）、npm への接続が必要です。XRift の認証は不要です。
 
-### 5. ビルド
+変換と撮影の手順は [移植の規則（Resonite のワールド → XRift のワールド）](docs/porting.md) を参照してください。
 
-```bash
-npm run build
-```
+- `tools/convert/` と `tools/areas/<区画>/`: 移植元から GLB・画像・配置データを生成する。
+- [`capture.ts`](tools/screenshot/capture.ts): 開発プレビューを撮影する。
+- [`walk.ts`](tools/screenshot/walk.ts): PC のキーボードとモバイルのジョイスティックで移動を確認する。[区間ごとの結果と画像](docs/screenshots/integration/walk/README.md)を参照。
+- [`check-playback.ts`](tools/areas/dak/check-playback.ts): DAK の動画 URL を切り替え、再生と音声出力を確認する。
 
-## 開発コマンド
+## 移植元と資産の出所
 
-```bash
-# 開発サーバー起動（ホットリロード有効）
-npm run dev
+移植元は `usaturn/reso-world-detective-agency`（非公開）のコミット `4d6a09725a5dc8b9abc3c5c7211810b271a1a9d9` です。
 
-# プロダクションビルド
-npm run build
+ワールド内で使う GLB と画像は、移植元の次のファイルを使い、`tools/convert/` と `tools/areas/<区画>/` のスクリプトで生成しました。
 
-# ビルド結果のプレビュー
-npm run preview
+- `content/main.json` と `include` 先の宣言。家具と小物の配置数は `content/furniture.json`・`content/props.json` からも直接数えています。
+- 宣言が参照するメッシュやテクスチャ。通常の bundle は `content/*/bundles/` にあり、バーメニューの額縁は `content/bar-menu/frame/`、街頭広告の静的メッシュは `content/city-ads/` にあります。
+- `assets/images/` の画像。街の遠景や広告、掲示物や表示枠などに使っています。2D 画像の制作記録は移植元の `assets/images/README-codex.md` にあります。
+- 案内板と看板帯の文字は `content/office-directory.json` の記述を IPA Pゴシックで描きました。案内板の背景色は `content/signage.json` から読み取っています。
 
-# TypeScript型チェック
-npm run typecheck
-```
+サムネイルと掲載画像は移植後の開発プレビューで撮影したものです。
 
-## 物理設定（physics）
+## 省略・簡略化したもの
 
-xrift.jsonの`world.physics`セクションでワールドの物理動作をカスタマイズできます。
-
-| 設定 | 型 | デフォルト | 説明 |
-|------|-----|---------|------|
-| `gravity` | number | 9.81 | 重力の強さ |
-| `allowInfiniteJump` | boolean | true | 無限ジャンプを許可するか |
-| `allowFly` | boolean | true | 浮遊モード（フライモード）を許可するか |
-| `respawnThreshold` | number | -10 | この高さ（Y 座標）を下回るとスポーン地点へ戻す。スポーン地点より低くする |
-
-### 例：アスレチックワールド（無限ジャンプ禁止）
-
-```json
-{
-  "world": {
-    "physics": {
-      "allowInfiniteJump": false
-    }
-  }
-}
-```
-
-### 例：低重力ワールド
-
-```json
-{
-  "world": {
-    "physics": {
-      "gravity": 3.0
-    }
-  }
-}
-```
-
-## AI Agent Skills
-
-AIコーディングエージェントを使ってワールドを制作する場合、以下のコマンドでXRiftワールド制作に必要な情報をエージェントに取り込めます。
-
-```bash
-npx skills add WebXR-JP/xrift-skills
-```
-
-対応エージェント: Claude Code, Cursor, Copilot, Codex 等（40以上）
-
-## ドキュメント
-
-ワールド開発の詳細（アセットの読み込み、SpawnPoint、Interactable、useInstanceStateなど）については、公式ドキュメントをご覧ください。
-
-**[docs.xrift.net](https://docs.xrift.net)**
-
-## 関連リンク
-
-- [xrift-world-components](https://github.com/WebXR-JP/xrift-world-components) - ワールド開発用コンポーネントライブラリ
-- [xrift-cli](https://github.com/WebXR-JP/xrift-cli) - XRift CLI
-- [XRift](https://xrift.net) - XRiftプラットフォーム
-
-## サポート
-
-- Issues: [GitHub Issues](https://github.com/WebXR-JP/xrift-world-template/issues)
-
-## ライセンス
-
-MIT
+- **照明と空:** `ReflectionProbe`、環境マップ、影は省略しました。空は夜のみで、昼夜は切り替わりません。
+- **遠景と街頭広告:** 広告のクロスフェード、昼用の画像、昼夜の切り替えは省略しました。
+- **家具と小物:** 移植元で配置されていない `pistol-b-v1` と、移植元で当たり判定用の箱がない小物の当たり判定は移植していません。
+- **建物:** 台座（`packer-pedestal-v1`）に当たり判定はありません。窓ガラス 11 枚は 1 つのメッシュで、見る向きによって前後関係が崩れることがあります。
+- **表示枠:** URL 入力やアイテムのドロップによる画像の差し替え、読み込み失敗時の色、丸卓への画像の投影は省略しました。何枚目かは数字ではなく点の列で示し、AR の発光にブルームは使っていません。
+- **看板と掲示:** 事務所名は「根津探偵事務所」で固定です。文字と看板帯の背景に厚みはなく、書体は IPA Pゴシックです。
+- **DAK:** 再生は参加者間で同期せず、立体音響には対応していません。クエリのない URL では `#t=` の開始位置が効かず、停止（■）の後に URL を入力しても自動では再生しません。
+- **自動ドア・広告・動く小物:** 動きや切り替えのタイミングは参加者間で同期しません。
+- **鏡:** GPU のない開発環境のヘッドレス Chromium で、鏡に反射が描かれることを確認しました。GPU のある環境では未確認です。`Mirror` の位置・向き・大きさは数値で照合しました。
+- **変換:** 共通の宣言解析は `UnlitMaterial`、`initialFields`、bundle の prototype の子に入る `slots` を扱いません。必要な箇所は区画の生成スクリプトや `MovingProps.tsx` で補っています。移植元の `$recipe` は区画のコードと生成スクリプトに置き換えました。詳しくは [移植の規則の「7. インターフェースと既知の制限」](docs/porting.md#7-インターフェースと既知の制限)を参照してください。
 
 ## agent-workspace での開発
 
-このリポジトリは [usaturn/agent-workspace](https://github.com/usaturn/agent-workspace) の `repo-create` の `xrift-world` profile で、XRift の公式テンプレートから作りました。ここより上はテンプレートの README のままです。開発は agent-workspace の登録プロジェクトとして行い、登録後は agent-workspace の `.agents/projects/xrift-world-detective-agency.md` の規則を、このリポジトリの `AGENTS.md`・`CLAUDE.md` より優先します。
+このリポジトリは [usaturn/agent-workspace](https://github.com/usaturn/agent-workspace) の `repo-create` の `xrift-world` profile で、XRift の公式テンプレートから作りました。開発は agent-workspace の登録プロジェクトとして行い、agent-workspace の `.agents/projects/xrift-world-detective-agency.md` の規則を、このリポジトリの `AGENTS.md`・`CLAUDE.md` より優先します。
 
-- リポジトリ: `usaturn/xrift-world-detective-agency`。XRift のプロジェクト名（`package.json` など）: `xrift-world-detective-agency`（XRift CLI は小文字の英数字とハイフンの名前しか受け付けないため、リポジトリ名から作りました）
-- テンプレートと版: `scripts/template-assets.json` の `template` と `cli`
-- 検証入口: `./scripts/verify.sh`（空白の検査、テンプレートの資産の確認、依存の導入、型チェック、`dist/` を消してからのビルド、`xrift check`。警告も失敗にする）。npm への接続が必要で、XRift の認証は不要
-- 開発サーバー: `npm ci` の後に `npm run dev`。表示された `Local:` の URL を開き、Ctrl-C で止める
+- リポジトリ: `usaturn/xrift-world-detective-agency`。XRift のプロジェクト名: `xrift-world-detective-agency`。
+- テンプレートと版: [`scripts/template-assets.json`](scripts/template-assets.json) の `template` と `cli`。
+- 検証入口: `./scripts/verify.sh`。一覧に載っている資産が作業ツリーにあり、コミットされていることも確認します。`xrift check` の警告も失敗として扱います。
 
 ### テンプレートの資産（画像など）
 
-初回 commit はテキストのファイルだけなので、テンプレートの画像などのバイナリは入っていません。一覧は `scripts/template-assets.json` の `assets` にあり、揃うまで検証入口は失敗します。作成後に次の手順で足します。
+テンプレート由来の資産の一覧は [`scripts/template-assets.json`](scripts/template-assets.json) の `assets` にあります。一覧の資産が欠けている場合は、XRift CLI が使える環境で `node scripts/template-assets.mjs restore` を実行すると取り直せます。生成したファイルのうち一覧と一致するものだけをコピーし、差し替え済みの `public/thumbnail.png` など既存のファイルは上書きしません。資産のパスを変えるときは一覧も更新します。
 
-1. `node scripts/template-assets.mjs restore` を実行する（同じ版のテンプレートを一時ディレクトリに生成し、内容が一覧と一致するものだけを写す。既にあるファイルは変えない）
-2. 写したファイルを commit する
-3. `./scripts/verify.sh` が通ることを確かめてから、通常の PR で取り込む
+## ライセンス・関連リンク
 
-資産は差し替えてかまいません。検証入口は、一覧のパスがあり `HEAD` に commit されていることだけを確かめます。パスを変えるときは `scripts/template-assets.json` の `assets` も直します。
+- [XRift のテンプレートに含まれていた MIT ライセンス](LICENSE)
+- [XRift 公式ドキュメント](https://docs.xrift.net)
+- [xrift-world-components](https://github.com/WebXR-JP/xrift-world-components)
+- [xrift-cli](https://github.com/WebXR-JP/xrift-cli)
+- [XRift](https://xrift.net)
