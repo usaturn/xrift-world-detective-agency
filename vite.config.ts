@@ -12,6 +12,7 @@ export default defineConfig({
     xriftDev(),
     dts({
       insertTypesEntry: true,
+      entryRoot: 'src',
       exclude: ['src/dev.tsx', 'src/dev/**'],
     }),
     federation({
