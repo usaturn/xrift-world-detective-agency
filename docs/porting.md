@@ -275,7 +275,16 @@ node tools/screenshot/capture.ts --url http://localhost:<port>/ --out docs/scree
 ### 開発時だけのコード
 
 `DevEnvironment` と、視点の指定や当たり判定の表示に使う `src/dev/` のコンポーネントは、`src/dev.tsx` が `import.meta.env.DEV` のときだけ動的に読み込む。本番の入口は `src/index.tsx` で、開発用のコードはビルドした成果物に入れない。
-開発用のコードを変えたときは、`npm run build` の後に `grep -r xrift-port-dev-only dist` が何も出さないことを確かめる。
+開発用のコードを変えたときは、`npm run build` が成功した後に次の 2 つを確かめる。
+
+```sh
+grep -rl -e xrift-port-dev-only -e 'function DevEnvironment' -e iwer dist
+
+test ! -e dist/index.html && test ! -e dist/dev.d.ts &&
+  test ! -e dist/dev && test ! -e dist/src
+```
+
+`grep` は何も表示せず終了コード 1（該当なし）、後半の `test` は終了コード 0（4 つとも存在しない）なら合格。`grep` の読み取りエラーは合格にしない。
 
 ## 5. 大きさの目安
 
@@ -326,7 +335,7 @@ commit するファイル（配置データ、GLB の中の JSON、文書、区�
 - **`World` の拡大率:** `WorldProps` の `scale` が 1 でないときの当たり判定は、`@react-three/rapier` の実装を読んで確かめただけで、動かしては確かめていない。開発環境は既定値（原点・拡大率 1）で動く。
 - **スポーンの半径:** 移植元のスポーンには半径（0.8 m）があるが、XRift の `SpawnPoint` に当たる指定が無いので使っていない。
 - **`$recipe`:** 移植元の宣言の `$recipe`（16 か所）は展開しない。その中身（識別名の無い Slot）は、配置にも当たり判定にもならない。
-- **GLB に変換できる宣言:** 共通の GLB 変換は、bundle に含まれる mesh と `FrooxEngine.PBS_Metallic` の material が対象。bundle に含まれない mesh や `UnlitMaterial` の宣言は扱わない。未対応の material を使う renderer は必要に応じて `--exclude-mesh` で除き、区画の生成スクリプトで扱う。`cityscape` と `signage` は、区画に固有の宣言の読み取りや画像の加工を各スクリプトで行い、`KHR_materials_unlit` の material の組み立てと sRGB から線形への変換には `tools/convert/unlit.ts` を使う。
+- **GLB に変換できる宣言:** 共通の GLB 変換は、bundle に含まれる mesh と `FrooxEngine.PBS_Metallic` の material が対象。bundle に含まれない mesh や `UnlitMaterial` の宣言は扱わない。未対応の material を使う renderer が変換対象にあると、material の識別名を示して変換が止まる。その renderer は `--exclude-mesh` で変換対象から外し、区画の生成スクリプトで扱う。`cityscape` と `signage` は、区画に固有の宣言の読み取りや画像の加工を各スクリプトで行い、`KHR_materials_unlit` の material の組み立てと sRGB から線形への変換には `tools/convert/unlit.ts` を使う。
 - **material の初期値:** `tools/convert/gltf.ts` の `readMaterial` は `fields` を読み、`initialFields` は読まない。偵察ドローンの発光は、`src/areas/interactions/MovingProps.tsx` が飛行中にピーク強度約 1.194 で明滅させる。初期値を変換しても、この明滅の処理は必要になる。
 - **`slots` の探索範囲:** 指定した Slot の下で、bundle の prototype から作られた子 Slot に出会うと、その子 Slot とその配下は対象にしない。そこにある当たり判定や座席は、その bundle の変換で扱う。
 - **拡大率と回転:** 親の拡大率が軸ごとに違い、その子が回転している Slot は、位置・回転・拡大率の組で表せないので止まる（2026-12-12 の移植元には無い）。

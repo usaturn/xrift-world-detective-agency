@@ -70,7 +70,12 @@ function bundleDirectory(bundle: string): string {
   return parts.join('/')
 }
 
-/** bundle を GLB と配置データに変換して書く。全部を作り終えてから書くので、途中の失敗で前の出力を壊さない。 */
+/**
+ * bundle を GLB と配置データに変換して書く。
+ * 一時ファイルをすべて書き終えてから出力先の名前に変更する。書き込みの途中で失敗しても前の出力は変わらないが、
+ * 名前の変更の途中で失敗すると一部だけが新しくなることがある。その場合は check が通っても出力一式を使わず、
+ * 同じ生成コマンドを成功するまで再実行してから照合する。詳しくは {@link writeOutputs} を参照。
+ */
 export async function convertBundle(options: ConvertBundleOptions): Promise<ConvertBundleResult> {
   const bundle = bundleDirectory(options.bundle)
   const name = outputName(options.name ?? path.posix.basename(bundle))
