@@ -2,13 +2,23 @@
 import path from 'node:path'
 import { parseArgs } from 'node:util'
 import type { Locator, Page } from 'playwright-core'
+import sharp from 'sharp'
 import { SOURCE_SPAWN } from '../../src/constants.ts'
 import { DOOR_CENTER_SOURCE } from '../../src/areas/interactions/doorState.ts'
 import type { Vec3 } from '../../src/lib/coords.ts'
-import { hideOverlays, launchBrowser, openPreview, saveScreenshot, waitForStats, writeJson } from './capture.ts'
+import { hideOverlays, launchBrowser, openPreview, saveJpeg, waitForStats, writeJson } from './capture.ts'
+
+declare global {
+  interface Window {
+    __xriftPortCaptureFrame?: string | null
+  }
+}
 
 const VIEWPORT = { width: 640, height: 360 }
-const STEP_MS = 100
+// 0.77.1 の物理は描画ごとに可変刻み。50 ms × 5 m/s = 0.25 m < カプセル半径 0.4 m。
+const STEP_MS = 50
+const PLAYER_RADIUS = 0.4
+const WALL_CONTACT_TOLERANCE = STEP_MS / 1000 * 5
 const FLOOR_MIN_Y = -0.5
 const MAX_STEP_METERS = 1.5
 const MIN_DOOR_SIDE_DISTANCE = 0.6
@@ -39,23 +49,28 @@ type Result = {
   failures: string[]
 }
 
-// 範囲はすべて移植元の X・Z。shell-colliders.json の仕切りは Z=0（開口 X=6.30〜8.70）、
-// 東外壁の内側は X=25、X=16 付近の窓の内側は Z≒16.1。終点はカプセルの半径 0.4 m も見込む。
+// 押している間に、中心が壁の面−半径を 1 ステップの歩幅より大きく越えたら不合格。
+function wallLimit(axis: Axis, face: number): Limit {
+  return { axis, at: face - PLAYER_RADIUS + WALL_CONTACT_TOLERANCE, test: 'atMost' }
+}
+
+// 範囲はすべて移植元の X・Z。shell-colliders.json の廊下側の仕切りの面は Z=-0.06（開口 X=6.30〜8.70）、
+// 東外壁の内側は X=25、X=16 付近の窓の内側は Z≒16.01。
 // 移動区間は到達を確認したら離す。壁を押す区間は途中で止めず、holdMs の間ずっと押す。
 // 視点はスポーン時の西向きのまま（W=西、S=東、D=北、A=南）。
 const DESKTOP: Segment[] = [
   { id: 'west-corridor', key: 'w', holdMs: 3_200, stopAt: { axis: 'x', at: 12.5, test: 'atMost' }, expected: { x: [11.5, 12.6], z: [-2.4, -1.6] } },
-  { id: 'push-partition', key: 'd', holdMs: 1_600, expected: { x: [11.5, 12.6], z: [-0.7, -0.3] }, wall: { axis: 'z', at: -0.06, test: 'atMost' } },
-  { id: 'clear-partition', key: 'a', holdMs: 1_400, stopAt: { axis: 'z', at: -1.25, test: 'atMost' }, expected: { x: [11.5, 12.6], z: [-2.4, -1.4] } },
-  { id: 'approach-door', key: 'w', holdMs: 2_000, stopAt: { axis: 'x', at: 8.3, test: 'atMost' }, expected: { x: [7.05, 7.95], z: [-2.4, -1.4] } },
-  { id: 'enter-office', key: 'd', holdMs: 3_200, stopAt: { axis: 'z', at: 3.7, test: 'atLeast' }, expected: { x: [7, 8], z: [3.9, 4.8] }, door: 'north', screenshot: 'door' },
-  { id: 'east-office', key: 's', holdMs: 2_600, stopAt: { axis: 'x', at: 15.45, test: 'atLeast' }, expected: { x: [15.8, 16.5], z: [3.9, 4.8] } },
-  { id: 'push-window', key: 'd', holdMs: 3_300, expected: { x: [15.6, 16.7], z: [15.4, 15.95] }, wall: { axis: 'z', at: 16.05, test: 'atMost' }, screenshot: 'end' },
-  { id: 'clear-window', key: 'a', holdMs: 3_200, stopAt: { axis: 'z', at: 4.95, test: 'atMost' }, expected: { x: [15.5, 16.8], z: [4.0, 4.7] } },
-  { id: 'west-office', key: 'w', holdMs: 2_600, stopAt: { axis: 'x', at: 8.2, test: 'atMost' }, expected: { x: [7.05, 7.95], z: [4.0, 4.7] } },
-  { id: 'exit-office', key: 'a', holdMs: 3_000, stopAt: { axis: 'z', at: -1.6, test: 'atMost' }, expected: { x: [7, 8], z: [-2.65, -1.75] }, door: 'south', screenshot: 'door' },
-  { id: 'east-corridor', key: 's', holdMs: 4_000, stopAt: { axis: 'x', at: 23.3, test: 'atLeast' }, expected: { x: [23.5, 24.4], z: [-2.65, -1.75] } },
-  { id: 'push-east-wall', key: 's', holdMs: 1_600, expected: { x: [24.4, 24.85], z: [-2.65, -1.75] }, wall: { axis: 'x', at: 25, test: 'atMost' } },
+  { id: 'push-partition', key: 'd', holdMs: 1_600, expected: { x: [11.5, 12.6], z: [-0.7, -0.3] }, wall: wallLimit('z', -0.06) },
+  { id: 'clear-partition', key: 'a', holdMs: 1_400, stopAt: { axis: 'z', at: -1.75, test: 'atMost' }, expected: { x: [11.5, 12.6], z: [-2.4, -1.4] } },
+  { id: 'approach-door', key: 'w', holdMs: 2_000, stopAt: { axis: 'x', at: 7.85, test: 'atMost' }, expected: { x: [7.05, 7.95], z: [-2.4, -1.4] } },
+  { id: 'enter-office', key: 'd', holdMs: 3_200, stopAt: { axis: 'z', at: 4.05, test: 'atLeast' }, expected: { x: [7, 8], z: [3.9, 4.8] }, door: 'north', screenshot: 'door' },
+  { id: 'east-office', key: 's', holdMs: 2_600, stopAt: { axis: 'x', at: 15.8, test: 'atLeast' }, expected: { x: [15.8, 16.5], z: [3.9, 4.8] } },
+  { id: 'push-window', key: 'd', holdMs: 3_300, expected: { x: [15.6, 16.7], z: [15.4, 15.85] }, wall: wallLimit('z', 16.01), screenshot: 'end' },
+  { id: 'clear-window', key: 'a', holdMs: 3_200, stopAt: { axis: 'z', at: 4.6, test: 'atMost' }, expected: { x: [15.5, 16.8], z: [4.0, 4.7] } },
+  { id: 'west-office', key: 'w', holdMs: 2_600, stopAt: { axis: 'x', at: 7.85, test: 'atMost' }, expected: { x: [7.05, 7.95], z: [4.0, 4.7] } },
+  { id: 'exit-office', key: 'a', holdMs: 3_000, stopAt: { axis: 'z', at: -1.9, test: 'atMost' }, expected: { x: [7, 8], z: [-2.65, -1.75] }, door: 'south', screenshot: 'door' },
+  { id: 'east-corridor', key: 's', holdMs: 4_000, stopAt: { axis: 'x', at: 23.65, test: 'atLeast' }, expected: { x: [23.5, 24.4], z: [-2.65, -1.75] } },
+  { id: 'push-east-wall', key: 's', holdMs: 1_600, expected: { x: [24.4, 24.85], z: [-2.65, -1.75] }, wall: wallLimit('x', 25) },
   { id: 'return-to-spawn', key: 'w', holdMs: 1_000, stopAt: { axis: 'x', at: 24.3, test: 'atMost' }, expected: { x: [23.45, 24.55], z: [-2.55, -1.45] }, screenshot: 'end' },
 ]
 const MOBILE: Segment = {
@@ -169,11 +184,22 @@ async function runSegment(page: Page, joystick: Locator | null, segment: Segment
   const samples = [await observe(page, 0)]
   let screenshot: string | null = null
   const failures: string[] = []
-  const takeScreenshot = async () => {
+  const captureNextFrame = async (duration: number) => {
     const out = path.join(outDir, `${segment.id}.jpg`)
-    // 仮想時刻を止めているため、要素の安定を rAF で待つ locator.screenshot は使わない。
-    await saveScreenshot(page, out)
+    // Playwright の撮影は停止中の時刻では描画を待つことがある。測定する次のフレームから直接取得する。
+    await page.evaluate(() => { window.__xriftPortCaptureFrame = null })
+    const point = await advance(page, samples, duration)
+    const png = await page.evaluate(() => {
+      const data = window.__xriftPortCaptureFrame
+      delete window.__xriftPortCaptureFrame
+      return data
+    })
+    const prefix = 'data:image/png;base64,'
+    if (!png?.startsWith(prefix)) throw new Error('描画したフレームを取得できませんでした')
+    const image = sharp(Buffer.from(png.slice(prefix.length), 'base64'))
+    await saveJpeg(out, (quality) => image.jpeg({ quality }).toBuffer())
     screenshot = out
+    return point
   }
 
   try {
@@ -181,12 +207,11 @@ async function runSegment(page: Page, joystick: Locator | null, segment: Segment
     try {
       for (let elapsed = 0; elapsed < segment.holdMs;) {
         const duration = Math.min(STEP_MS, segment.holdMs - elapsed)
-        const point = await advance(page, samples, duration)
+        const prior = samples.at(-1)?.player ?? null
+        const nearDoor = segment.screenshot === 'door' && screenshot === null && validPoint(prior) && Math.abs(prior[2] - DOOR_Z) <= 0.35
+        const point = nearDoor ? await captureNextFrame(duration) : await advance(page, samples, duration)
         elapsed += duration
         if (!validPoint(point)) break
-        if (segment.screenshot === 'door' && screenshot === null && Math.abs(point[2] - DOOR_Z) <= 0.35) {
-          await takeScreenshot()
-        }
         if (segment.stopAt && satisfies(point, segment.stopAt)) break
       }
     } finally {
@@ -194,8 +219,8 @@ async function runSegment(page: Page, joystick: Locator | null, segment: Segment
     }
     // 直前の速度が反映されるぶんも測り、離した後に止まった位置を終点にする。
     await advance(page, samples, STEP_MS)
-    await advance(page, samples, STEP_MS)
-    if (segment.screenshot === 'end') await takeScreenshot()
+    if (segment.screenshot === 'end') await captureNextFrame(STEP_MS)
+    else await advance(page, samples, STEP_MS)
     if (segment.screenshot === 'door' && screenshot === null) failures.push('開口を通るときの画像がありません')
   } catch (error) {
     failures.push(error instanceof Error ? error.message : String(error))
@@ -225,7 +250,7 @@ async function main() {
     await page.waitForTimeout(8_000)
     await waitForStats(page)
     // SwiftShader の描画が遅い場合も、物理の 1 ステップが実時間の描画待ちで大きくならないようにする。
-    // 仮想時刻で 100 ms ずつ進め、方向キー・タッチとゲーム側の移動処理は通常どおり使う。
+    // 仮想時刻を小刻みに進め、方向キー・タッチとゲーム側の移動処理は通常どおり使う。
     await page.clock.pauseAt(await page.evaluate(() => Date.now() + 3_000))
     const start = await observe(page, 0)
     if (!validPoint(start.player) || Math.hypot(...start.player.map((value, i) => value - SOURCE_SPAWN.position[i])) > SOURCE_SPAWN.radius) {

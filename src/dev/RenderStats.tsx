@@ -21,6 +21,8 @@ type Stats = {
 declare global {
   interface Window {
     __xriftPortStats?: Stats
+    // undefined: 要求なし、null: 次のフレームを待機中、文字列: 取得した PNG。
+    __xriftPortCaptureFrame?: string | null
   }
 }
 
@@ -71,7 +73,7 @@ function estimateTextureBytes(scene: Scene): number {
 }
 
 export default function RenderStats() {
-  const renderer = useThree((state) => state.gl)
+  const { gl: renderer, scene } = useThree()
   const { getLocalMovement } = useUsers()
   const frame = useRef(0)
   const cameraPosition = useRef(new Vector3())
@@ -80,12 +82,23 @@ export default function RenderStats() {
     const autoReset = info.autoReset
     info.autoReset = false
     renderer.domElement.dataset.renderStats = DEV_ONLY_MARKER
+    const previous = scene.onAfterRender
+    const capture: Scene['onAfterRender'] = (...args) => {
+      previous.apply(scene, args)
+      // 鏡の描画ではなく、画面への描画が終わったタスク内で、消去前のバッファを読む。
+      if (window.__xriftPortCaptureFrame === null && renderer.getRenderTarget() === null) {
+        window.__xriftPortCaptureFrame = renderer.domElement.toDataURL('image/png')
+      }
+    }
+    scene.onAfterRender = capture
     return () => {
+      if (scene.onAfterRender === capture) scene.onAfterRender = previous
       info.autoReset = autoReset
       delete renderer.domElement.dataset.renderStats
       delete window.__xriftPortStats
+      delete window.__xriftPortCaptureFrame
     }
-  }, [renderer])
+  }, [renderer, scene])
 
   useFrame(({ scene, camera, gl }) => {
     const { triangles, calls } = gl.info.render

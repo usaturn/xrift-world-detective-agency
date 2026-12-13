@@ -9,12 +9,13 @@ import { toThreePosition, type Vec3 } from '../../src/lib/coords.ts'
 const USAGE = `使い方:
   node tools/screenshot/capture.ts --url <開発サーバーの URL> --out <.jpg | .jpeg | .png>
       [--view px,py,pz,tx,ty,tz | --source-view px,py,pz,tx,ty,tz]
-      [--click px,py,pz] [--stats <JSON のパス>] [--mobile]
+      [--click px,py,pz [--keep-view]] [--stats <JSON のパス>] [--mobile]
       [--wait <秒>] [--width <px>] [--height <px>] [--quality <1〜100>]
 
   --view         カメラの位置と注視点（three.js の座標）
   --source-view  同じものを移植元（Resonite）の座標で指定する（main.json の cameras の position・target を写せる）
   --click        移植元の座標の点に照準を合わせて押し、その後プレイヤーの視点で撮る
+  --keep-view    --click の後も撮影用の視点を保つ（表示枠の切り替えなど）
   --stats        描画と位置の測定値を JSON で保存する
   --mobile       横向きのタッチ端末を使い、タッチ操作 UI も含めて撮る
   視点の指定が無ければ、スポーンの位置から始める。
@@ -27,6 +28,10 @@ export const DEFAULT_VIEWPORT = { width: 1280, height: 720 }
 const FINE_POINTER_QUERY = '(hover: hover) and (pointer: fine)'
 // XRift 0.77.1 の左下のジョイスティックには role や data 属性がない。右下のボタン群は対象にしない。
 const JOYSTICK = 'div[style*="position: fixed"][style*="z-index: 1500"] > div:first-child[style*="touch-action: none"]'
+// 0.77.1 のクロスヘアはヒット時だけ線に影を付ける。タッチのボタンは disabled 属性でなく透明度で示す。
+const ACTIVE_CROSSHAIR = 'div[style*="z-index: 100;"][style*="pointer-events: none"] > div[style*="box-shadow:"]:not([style*="box-shadow: none"])'
+const ACTIVE_TOUCH_BUTTON = 'button[style*="opacity: 1;"]'
+const AIM_TIMEOUT_MS = 5_000
 
 type Position = { three: Vec3; source: Vec3 }
 type RenderStats = {
@@ -103,8 +108,12 @@ export async function saveScreenshot(target: Page | Locator, output: string, qua
     console.log(`${output}（${image.byteLength} バイト、PNG）`)
     return
   }
+  await saveJpeg(output, (current) => target.screenshot({ type: 'jpeg', quality: current, scale: 'css', timeout: READY_TIMEOUT_MS }), quality)
+}
+
+export async function saveJpeg(output: string, encode: (quality: number) => Promise<Buffer>, quality = 80) {
   for (let current = quality; ; current = Math.max(MIN_QUALITY, current - 10)) {
-    const image = await target.screenshot({ type: 'jpeg', quality: current, scale: 'css', timeout: READY_TIMEOUT_MS })
+    const image = await encode(current)
     if (image.byteLength <= MAX_JPEG_BYTES) {
       writeOutput(output, image)
       console.log(`${output}（${image.byteLength} バイト、JPEG 品質 ${current}）`)
@@ -128,23 +137,36 @@ export async function waitForStats(page: Page) {
   }
 }
 
-async function clickCenter(page: Page, canvas: Locator, mobile: boolean) {
+function waitForRenderedView(page: Page) {
+  return page.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))))
+}
+
+async function clickCenter(page: Page, canvas: Locator, mobile: boolean, keepView: boolean) {
   const fixed = page.locator('canvas[data-view-override]')
   await fixed.waitFor({ state: 'visible', timeout: READY_TIMEOUT_MS })
   // XRift は描画済みの視点から飛ばした画面中央のレイのヒット先を、押したときに使う。
-  await page.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))))
-  const box = await canvas.boundingBox()
-  if (!box) throw new Error('画面中央を求められませんでした')
-  // 入力と同時に解除を予約する。別の evaluate を待つ間に着席の向きを上書きしない。
-  await page.evaluate(() => {
-    window.addEventListener('pointerdown', () => { window.__xriftPortReleaseView = true }, { once: true, capture: true })
+  await waitForRenderedView(page)
+  const touchButton = mobile ? page.getByRole('button', { name: 'インタラクト', exact: true }).and(page.locator(ACTIVE_TOUCH_BUTTON)) : null
+  const hit = touchButton ?? page.locator(ACTIVE_CROSSHAIR).first()
+  await hit.waitFor({ state: 'visible', timeout: AIM_TIMEOUT_MS }).catch((cause: unknown) => {
+    throw new Error('--click の照準が操作できる物に当たりませんでした（視点・座標・距離を確認してください）', { cause })
   })
-  if (mobile) await page.getByRole('button', { name: 'インタラクト', exact: true }).tap({ timeout: 5_000 })
+  if (!keepView) {
+    // 入力と同時に解除を予約する。別の evaluate を待つ間に着席の向きを上書きしない。
+    await page.evaluate(() => {
+      window.addEventListener('pointerdown', () => { window.__xriftPortReleaseView = true }, { once: true, capture: true })
+    })
+  }
+  if (touchButton) await touchButton.tap({ timeout: AIM_TIMEOUT_MS })
   else {
+    const box = await canvas.boundingBox()
+    if (!box) throw new Error('画面中央を求められませんでした')
     await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
     await page.evaluate(() => document.exitPointerLock())
   }
-  await fixed.waitFor({ state: 'detached', timeout: 5_000 })
+  if (!keepView) await fixed.waitFor({ state: 'detached', timeout: AIM_TIMEOUT_MS })
+  // 固定する場合も、押した結果が反映された描画を待つ。表示枠の画像は事前に読み込まれている。
+  await waitForRenderedView(page)
 }
 
 function parseNumber(value: string | undefined, fallback: number, name: string, minimum: number, maximum: number): number {
@@ -167,6 +189,7 @@ async function main(argv: readonly string[]): Promise<number> {
         view: { type: 'string' },
         'source-view': { type: 'string' },
         click: { type: 'string' },
+        'keep-view': { type: 'boolean', default: false },
         stats: { type: 'string' },
         mobile: { type: 'boolean', default: false },
         wait: { type: 'string' },
@@ -189,6 +212,7 @@ async function main(argv: readonly string[]): Promise<number> {
   if (values.view !== undefined && values['source-view'] !== undefined) {
     throw new UsageError('--view と --source-view は、どちらか一方だけを指定してください')
   }
+  if (values['keep-view'] && values.click === undefined) throw new UsageError('--keep-view には --click が必要です')
   const wait = parseNumber(values.wait, 12, 'wait', 0, 600)
   const width = Math.round(parseNumber(values.width, DEFAULT_VIEWPORT.width, 'width', 16, 8192))
   const height = Math.round(parseNumber(values.height, DEFAULT_VIEWPORT.height, 'height', 16, 8192))
@@ -222,7 +246,7 @@ async function main(argv: readonly string[]): Promise<number> {
     const { page, canvas } = await openPreview(browser, url, { width, height }, values.mobile)
     // GLB とテクスチャの読み込みが終わるのを待つ。
     await page.waitForTimeout(wait * 1000)
-    if (values.click !== undefined) await clickCenter(page, canvas, values.mobile)
+    if (values.click !== undefined) await clickCenter(page, canvas, values.mobile, values['keep-view'])
     if (values.stats !== undefined) writeJson(values.stats, await waitForStats(page))
     if (!values.mobile) await hideOverlays(page)
     await saveScreenshot(values.mobile ? page : canvas, values.out, quality)
