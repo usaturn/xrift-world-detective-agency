@@ -6,7 +6,7 @@
  * 本番ビルド（npm run build）では使用されません。
  */
 
-import { DevEnvironment, XRiftProvider } from '@xrift/world-components'
+import { XRiftProvider } from '@xrift/world-components'
 import type { CameraConfig, PhysicsConfig } from '@xrift/world-components'
 import { lazy, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -15,6 +15,10 @@ import xriftConfig from '../xrift.json'
 
 const rootElement = document.getElementById('root')
 if (!rootElement) throw new Error('Root element not found')
+
+const devModule = import.meta.env.DEV ? await import('@xrift/world-components/dev') : null
+if (!devModule) throw new Error('xrift-port-dev-only: This entry point is for development only')
+const { DevEnvironment } = devModule
 
 const worldConfig = xriftConfig.world as {
   physics?: PhysicsConfig

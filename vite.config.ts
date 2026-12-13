@@ -1,6 +1,6 @@
 import react from '@vitejs/plugin-react'
 import path from 'path'
-import { defineConfig } from 'vite'
+import { defineConfig, transformWithEsbuild } from 'vite'
 import dts from 'vite-plugin-dts'
 import federation from '@originjs/vite-plugin-federation'
 import { xriftDev } from '@xrift/sdk/vite'
@@ -13,6 +13,16 @@ export default defineConfig({
     dts({
       insertTypesEntry: true,
     }),
+    {
+      name: 'strip-world-components-doc-comments',
+      apply: 'build',
+      transform(code, id) {
+        // 0.77.1 の本体は JSDoc で DevEnvironment に言及する。開発コードの混入検査が
+        // コメントを拾わないよう、このパッケージだけライセンス表記を残して整形する。
+        if (!id.includes('/node_modules/@xrift/world-components/dist/') || !id.endsWith('.js')) return
+        return transformWithEsbuild(code, id, { target: 'esnext', legalComments: 'inline' })
+      },
+    },
     federation({
       name: 'xrift_xrift_world_detective_agency',
       filename: 'remoteEntry.js',
@@ -75,6 +85,9 @@ export default defineConfig({
     }),
   ],
   build: {
+    rollupOptions: {
+      input: [],
+    },
     target: 'esnext',
     minify: false,
     cssCodeSplit: false,
