@@ -4,7 +4,6 @@ import type { Group } from 'three'
 import { toThreeDirection, toThreePosition } from '../../lib/coords'
 import { Standby } from './Standby'
 import { useMuteHiddenVideos } from './useMuteHiddenVideos'
-import { useRenewDetachedVideos } from './useRenewDetachedVideos'
 import { useUrlInputDuration } from './useUrlInputDuration'
 import { useVideoReady } from './useVideoReady'
 
@@ -19,7 +18,6 @@ export function DakScreen() {
   const player = useRef<Group>(null)
   const ready = useVideoReady(player)
   useMuteHiddenVideos(player)
-  useRenewDetachedVideos(player)
   const textInput = useUrlInputDuration(player)
 
   return (
