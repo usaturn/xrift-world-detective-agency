@@ -1,7 +1,7 @@
 {
   "compilerOptions": {
     "target": "ES2023",
-    "lib": ["ES2023"],
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
     "types": ["node"],
@@ -15,5 +15,5 @@
     "noUnusedParameters": true,
     "skipLibCheck": true
   },
-  "include": ["convert", "screenshot", "../src/lib/coords.ts", "../src/lib/areas.ts", "../src/lib/placement.ts"]
+  "include": ["areas", "convert", "screenshot", "../src/lib/coords.ts", "../src/lib/areas.ts", "../src/lib/placement.ts"]
 }
