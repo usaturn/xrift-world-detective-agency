@@ -1,6 +1,7 @@
-import { Document, NodeIO, TextureInfo } from '@gltf-transform/core'
+import { Document, NodeIO } from '@gltf-transform/core'
 import { KHRMaterialsUnlit } from '@gltf-transform/extensions'
 import type { BundleScene } from '../../convert/scene.ts'
+import { createUnlitMaterial, srgbToLinear } from '../../convert/unlit.ts'
 import type { Rgb } from './directory.ts'
 
 export interface UnlitMaterialSpec {
@@ -8,10 +9,6 @@ export interface UnlitMaterialSpec {
   readonly mimeType: 'image/jpeg' | 'image/png'
   readonly tint: Rgb
   readonly blend: boolean
-}
-
-function srgbToLinear(value: number): number {
-  return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4
 }
 
 export async function buildUnlitGlb(scene: BundleScene, materials: Map<string, UnlitMaterialSpec>): Promise<Uint8Array> {
@@ -27,13 +24,13 @@ export async function buildUnlitGlb(scene: BundleScene, materials: Map<string, U
     if (!spec) throw new Error(`renderer '${name}' の画像・material の指定がありません`)
     const [r, g, b] = spec.tint.map(srgbToLinear)
     const texture = doc.createTexture(name).setImage(spec.image).setMimeType(spec.mimeType)
-    const material = doc.createMaterial(name)
-      .setExtension('KHR_materials_unlit', unlit.createUnlit())
-      .setBaseColorTexture(texture)
-      .setBaseColorFactor([r, g, b, 1])
-      .setAlphaMode(spec.blend ? 'BLEND' : 'OPAQUE')
-      .setDoubleSided(false)
-    material.getBaseColorTextureInfo()?.setWrapS(TextureInfo.WrapMode.CLAMP_TO_EDGE).setWrapT(TextureInfo.WrapMode.CLAMP_TO_EDGE)
+    const material = createUnlitMaterial(doc, unlit, {
+      name,
+      color: [r, g, b, 1],
+      alphaMode: spec.blend ? 'BLEND' : 'OPAQUE',
+      doubleSided: false,
+      texture: { texture, wrap: 'clamp' },
+    })
 
     const mesh = doc.createMesh(name)
     for (const primitive of primitives) {

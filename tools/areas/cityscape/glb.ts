@@ -1,9 +1,10 @@
 import type { Material, Texture, TypedArray } from '@gltf-transform/core'
-import { Document, NodeIO, TextureInfo } from '@gltf-transform/core'
+import { Document, NodeIO } from '@gltf-transform/core'
 import { EXTTextureWebP, KHRMaterialsUnlit } from '@gltf-transform/extensions'
 import sharp from 'sharp'
 import { ConvertError } from '../../convert/errors.ts'
 import { writeOutputs } from '../../convert/output.ts'
+import { createUnlitMaterial } from '../../convert/unlit.ts'
 import { CITY_AD_PHASE_SECONDS } from './collect.ts'
 import type { CityImage, CityMaterial, CityScene } from './model.ts'
 
@@ -82,17 +83,14 @@ async function encodeGlb(
 
   const materials = new Map<CityMaterial, Material>()
   for (const spec of scene.materials) {
-    const material = doc.createMaterial(spec.name)
-      .setExtension(KHRMaterialsUnlit.EXTENSION_NAME, unlit.createUnlit())
-      .setBaseColorFactor([...spec.color])
-      .setAlphaMode(spec.alphaMode)
-      .setDoubleSided(spec.doubleSided)
-    if (spec.alphaMode === 'MASK') material.setAlphaCutoff(spec.alphaCutoff)
-    if (spec.image !== null) {
-      material.setBaseColorTexture(textures.get(spec.image.file)!)
-      const wrap = spec.image.repeat ? TextureInfo.WrapMode.REPEAT : TextureInfo.WrapMode.CLAMP_TO_EDGE
-      material.getBaseColorTextureInfo()!.setWrapS(wrap).setWrapT(wrap)
-    }
+    const { name, color, alphaMode, alphaCutoff, doubleSided, image } = spec
+    const material = createUnlitMaterial(doc, unlit, {
+      name, color, alphaMode, alphaCutoff, doubleSided,
+      texture: image === null ? undefined : {
+        texture: textures.get(image.file)!,
+        wrap: image.repeat ? 'repeat' : 'clamp',
+      },
+    })
     if (spec.ad !== null) {
       const { phaseSeconds, frameSeconds, frames, columns, rows } = spec.ad
       material.setExtras({
